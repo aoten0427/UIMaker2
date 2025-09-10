@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9402bc920cb9b0041a2c55f7eccdaf6e, type: 3}
+  m_Name: UIDataList
+  m_EditorClassIdentifier: 
+  m_list:
+  - m_type: 1
+    m_name: Left
+    m_cost: 1
+    m_active: 1
+    m_buttonType: 3
+    m_viewObject: {fileID: 6897880589173264202, guid: 9a6c76a94db05c34eb21a39c1235bf2c, type: 3}
+    m_viewPosition: {x: 800, y: 360}
+  - m_type: 2
+    m_name: Right
+    m_cost: 1
+    m_active: 1
+    m_buttonType: 4
+    m_viewObject: {fileID: 7742342520622410536, guid: d86469bbe5dad7548ac4db5e509cda9c, type: 3}
+    m_viewPosition: {x: 900, y: 360}
+  - m_type: 3
+    m_name: Jump
+    m_cost: 1
+    m_active: 1
+    m_buttonType: 1
+    m_viewObject: {fileID: 913010460664125742, guid: d21c7adebd57dda458acfa4b8c073f58, type: 3}
+    m_viewPosition: {x: 1000, y: 360}
