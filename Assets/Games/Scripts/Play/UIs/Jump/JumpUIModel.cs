@@ -4,7 +4,7 @@ using UnityEngine;
 public class JumpUIModel : UIModel
 {
     [SerializeField]
-    float m_jumpPower = 200;
+    float m_jumpPower = 300;
     //‰Ÿ‚µ‚½‚Ì‚ğView‚É“`‚¦‚é‚½‚ß‚Ì•Ï”
     ReactiveProperty<bool> m_isPush = new ReactiveProperty<bool>(false);
     public Observable<bool> Pushed => m_isPush;//ŠO•”—p

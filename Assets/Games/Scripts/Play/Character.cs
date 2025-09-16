@@ -36,7 +36,7 @@ public class Character : MonoBehaviour
         m_isMove = true;
 
         m_groundLayerMask = 1 << LayerMask.NameToLayer("Ground");
-        m_maxJumpCount = 2;
+        m_maxJumpCount = 1;
     }
 
     /// <summary>

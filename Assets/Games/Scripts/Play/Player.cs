@@ -17,10 +17,19 @@ public class Player : Character
     private Dictionary<ButtonType, Dictionary<InputType, Action<Player>>> m_buttonActions =
         new Dictionary<ButtonType, Dictionary<InputType, Action<Player>>>();
 
+    Animator m_animator;
+    public Animator PlayerAnimator { get { return m_animator; } }
+    SpriteRenderer m_spriteRenderer;
+    public SpriteRenderer PlayerSpriteRender {  get { return m_spriteRenderer; } }
+
     private new void Awake()
     {
         base.Awake();
         InitializeButtonAction();
+        m_spriteRenderer = gameObject.GetComponent<SpriteRenderer>();
+        if (m_spriteRenderer != null) Debug.LogWarning("プレイヤーにSpiteRenderがありません");
+        m_animator = GetComponent<Animator>();
+        if (m_animator == null) Debug.LogWarning("プレイヤーにアニメーターがありません");
     }
 
     private void Update()

@@ -4,8 +4,8 @@ using UnityEngine;
 public class RightMoveUIModel : UIModel
 {
     //移動スピード
-    float m_speed = 3.0f;
-    float m_maxSpeed = 6.0f;
+    float m_speed = 4.0f;
+    float m_maxSpeed = 8.0f;
     float m_acceleration = 60.0f;
     float m_airSpeed = 0.5f;
     float m_deceleration = 30.0f;
@@ -45,11 +45,14 @@ public class RightMoveUIModel : UIModel
             float instantBoost = m_speed * 0.3f;
             rigidbody.AddForce(new Vector2(instantBoost, 0), ForceMode2D.Impulse);
         }
+
+        AnimatorSet(player, true);
     }
 
     public override void ButtonReleaseAction(Player player)
     {
         m_isPush.Value = false;
+        AnimatorSet(player, false);
 
         ApplyDeceleration(player);
     }
@@ -71,5 +74,15 @@ public class RightMoveUIModel : UIModel
                 Mathf.Abs(currentVelocity.x));
             rigidbody.AddForce(new Vector2(-decelerationForce, 0), ForceMode2D.Force);
         }
+    }
+
+    private void AnimatorSet(Player player, bool move)
+    {
+        SpriteRenderer spriteRenderer = player.GetComponent<SpriteRenderer>();
+        Animator animator = player.PlayerAnimator;
+        if (spriteRenderer == null) return;
+        if (animator == null) return;
+        spriteRenderer.flipX = false;
+        animator.SetBool("Walk", move);
     }
 }
