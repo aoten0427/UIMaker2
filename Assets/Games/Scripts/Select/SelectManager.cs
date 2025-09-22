@@ -3,28 +3,36 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
+/// <summary>
+/// セレクトシーン管理
+/// </summary>
 public class SelectManager : MonoBehaviour
 {
     //ステージデータ
     [SerializeField]
-    List<Object> m_stages;
+    List<GameObject> m_stages;
     //選択中のステージ
     StageData m_selectStage;
     //最大ステージ数
     int m_maxStage;
     //選択ステージ番号
-    int m_selectNumber;
+    [SerializeField]int m_selectNumber;
     //ステージプレハブ設置場所
     readonly Vector2 STAGE_POSITION = new Vector2(-30, 5);
+
+
     private void Awake()
     {
-        foreach (Object obj in m_stages)
+        foreach (GameObject obj in m_stages)
         {
             if (obj.GetComponents<StageData>() == null) Debug.LogWarning(obj.name + "にStageDataがありません");
+            obj.SetActive(false);
         }
 
         m_maxStage = m_stages.Count;
-        if (m_maxStage > 0) SelectStage(0);
+        if (m_maxStage == 0 && LogConfig.UseLogLevel(LogLevel.Warn)) Debug.LogWarning("1つ以上のステージを設定してください");
+        if(m_selectNumber >= m_maxStage)m_selectNumber = 0;
+        if (m_maxStage > 0) SelectStage(m_selectNumber);
     }
 
     // Update is called once per frame
@@ -33,10 +41,13 @@ public class SelectManager : MonoBehaviour
         PickStage();
     }
 
+    /// <summary>
+    /// ステージをセレクト
+    /// </summary>
     void StageSelect()
     {
         m_selectStage.BeginPlay();
-        SceneManager.LoadScene("TestPlay");
+        SceneManager.LoadScene(m_selectStage.SceneName);
     }
 
     /// <summary>
@@ -64,7 +75,7 @@ public class SelectManager : MonoBehaviour
     private void SelectStage(int n)
     {
         //ステージ番号が範囲内かチェック
-        if (n < 0 || n > m_maxStage) return;
+        if (n < 0 || n >= m_maxStage) return;
         //現在のステージのアクティブをオフに
         if (m_selectStage) m_selectStage.gameObject.SetActive(false);
         //ステージデータ取得

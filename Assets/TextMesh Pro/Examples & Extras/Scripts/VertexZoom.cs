@@ -89,7 +89,7 @@ namespace TMPro.Examples
                     continue;
                 }
 
-                // Clear list of character scales
+                // ClearChecker list of character scales
                 modifiedCharScale.Clear();
                 scaleSortingOrder.Clear();
 

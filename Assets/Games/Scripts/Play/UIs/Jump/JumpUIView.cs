@@ -1,5 +1,8 @@
 using UnityEngine;
 
+/// <summary>
+/// ジャンプUIビュー
+/// </summary>
 public class JumpUIView : UIView
 {
     RectTransform m_rectTransform;

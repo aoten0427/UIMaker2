@@ -4,6 +4,9 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
+/// <summary>
+/// UIを選択する際のUI
+/// </summary>
 public class SelectUIElement : UIElement, IPointerDownHandler, IPointerUpHandler
 {
     //座標
@@ -25,8 +28,11 @@ public class SelectUIElement : UIElement, IPointerDownHandler, IPointerUpHandler
         Initialize(UIType);
         //必要データ取得
         m_rectTransform = GetComponent<RectTransform>();
-        if (m_rectTransform == null) Debug.LogWarning("RectTransformがありません");
-        if (m_moveUIObject == null) Debug.LogWarning("SelectUI"+ gameObject.name + "のmoveObjectのプレハブが設定されていません");
+        if (m_rectTransform == null && LogConfig.UseLogLevel(LogLevel.Warn))
+            Debug.LogWarning("RectTransformがありません");
+        if (m_moveUIObject == null && LogConfig.UseLogLevel(LogLevel.Warn))
+            Debug.LogWarning("SelectUI"+ gameObject.name + "のmoveObjectのプレハブが設定されていません");
+        //親からキャンバスを取得
         m_canvasObject = GetComponentInParent<Canvas>().gameObject;
     }
 
@@ -36,6 +42,7 @@ public class SelectUIElement : UIElement, IPointerDownHandler, IPointerUpHandler
     /// </summary>
     private void CreateMoveObject()
     {
+        //移動オブジェクトを生成
         GameObject moveobj = Instantiate(m_moveUIObject);
         moveobj.transform.SetParent(m_canvasObject.transform, false);
         //トランスフォーム生成
@@ -59,7 +66,7 @@ public class SelectUIElement : UIElement, IPointerDownHandler, IPointerUpHandler
     }
 
     /// <summary>
-    /// 
+    /// 覚えてない
     /// </summary>
     /// <param name="eventData"></param>
     public void OnPointerUp(PointerEventData eventData)

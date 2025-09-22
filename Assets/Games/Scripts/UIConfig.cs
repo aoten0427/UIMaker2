@@ -25,7 +25,7 @@ public enum UIType
     Temperature,
     ExperienceMeter,
     // ƒQ[ƒ€ƒ‹[ƒ‹
-    TimeRemaining,
+    CountDown,
     Score,
     Combo,
     EnemyCount,

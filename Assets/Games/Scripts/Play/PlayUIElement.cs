@@ -20,34 +20,44 @@ public abstract class PlayUIElement : UIElement
     /// <param name="type"></param>
     public override void Initialize(UIType type)
     {
+        //UIElementの初期化
         base.Initialize(type);
         //名前を設定
         gameObject.name = UIData.Name;
 
         transform.localPosition = Vector3.zero;
 
-        Debug.Log(UIData.Name + "作成");
+        if(LogConfig.UseUIDebugLog())Debug.Log(UIData.Name + "作成");
 
         //モデル生成
         m_model = MakeModel();
+        m_model.ModelData = UIData.ModelData;
+        m_model.Initialize();
+        
 
         //ビュー生成
-        if (UIData.ViewObjct == null) Debug.LogError("ビューオブジェクトがありません");
+        if (UIData.ViewObjct == null&&LogConfig.UseUIDebugLog(LogLevel.Error)) Debug.LogError("ビューオブジェクトがありません");
         m_viewObject = Instantiate(UIData.ViewObjct, transform);
         m_view = m_viewObject.GetComponent<UIView>();
-        if (m_view == null) Debug.LogWarning("ビューオブジェクトにUIViewがありません");
+        if (m_view == null&& LogConfig.UseUIDebugLog(LogLevel.Warn)) Debug.LogWarning("ビューオブジェクトにUIViewがありません");
 
         //ビューデータ初期化
         m_view.MainPosition = UIData.m_viewPosition;
         m_view.Initialize();
 
 
-        Debug.Log(UIData.Name + "作成終了");
+        if (LogConfig.UseUIDebugLog()) Debug.Log(UIData.Name + "作成終了");
 
     }
 
     /// <summary>
-    /// モデル作成
+    /// プレイヤー情報をセット
+    /// </summary>
+    /// <param name="player"></param>
+    virtual public void InitializePlayerData(Player player) { }
+
+    /// <summary>
+    /// モデル作成(継承先で対応Model生成)
     /// </summary>
     /// <returns></returns>
     public abstract UIModel MakeModel();
@@ -57,14 +67,15 @@ public abstract class PlayUIElement : UIElement
     /// </summary>
     /// <typeparam name="T">モデルクラス名</typeparam>
     /// <returns></returns>
-    public T GetModel<T>()
+    public T GetModel<T>() where T : UIModel
     {
-        T model = GetComponent<T>();
-        if (model == null)
+        if (m_model is T typedModel)
         {
-            Debug.Log("指定されたモデルを持っていません");
+            return typedModel;
         }
-        return model;
+
+        if(LogConfig.UseUIDebugLog(LogLevel.Warn)) Debug.LogWarning("指定されたモデルを持っていません");
+        return default(T);
     }
 
     /// <summary>
@@ -72,14 +83,22 @@ public abstract class PlayUIElement : UIElement
     /// </summary>
     /// <typeparam name="T">ビュークラス名</typeparam>
     /// <returns></returns>
-    public T GetView<T>()
+    public T GetView<T>() where T : UIView
     {
         T view = m_viewObject.GetComponent<T>();
         if (view == null)
         {
-            Debug.Log("指定されたビューを持っていません");
+            if (LogConfig.UseUIDebugLog(LogLevel.Warn)) Debug.LogWarning("指定されたビューを持っていません");
         }
         return view;
+    }
+
+    /// <summary>
+    /// 更新処理　modelを更新
+    /// </summary>
+    private void FixedUpdate()
+    {
+        m_model.Update();
     }
 
     /// <summary>

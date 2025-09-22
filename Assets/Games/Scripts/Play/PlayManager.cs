@@ -1,32 +1,93 @@
 using UnityEngine;
 
+/// <summary>
+/// プレイシーン管理
+/// </summary>
 public class PlayManager : MonoBehaviour
 {
+    private static PlayManager s_instance = null;
+
     //プレイヤー
     [SerializeField]
     Player m_player;
     [SerializeField]
     Canvas m_canvas;
     //UIセンター
-    GameObject m_UICenter;
+    UICenter m_uiCenter;
+    public UICenter UICenter => m_uiCenter;
     //クリアセンター
-    GameObject m_clearCenter;
+    ClearCenter m_clearCenter;
+    public ClearCenter ClearCenter => m_clearCenter;
 
     private void Awake()
     {
-        if (m_player == null) Debug.LogWarning("プレイヤーがいません");
-        if (m_canvas == null) Debug.LogWarning("キャンバスがありません");
+        CreateInstance();
+
+        if (m_player == null&&LogConfig.UseLogLevel(LogLevel.Warn)) Debug.LogWarning("プレイヤーがいません");
+        if (m_canvas == null && LogConfig.UseLogLevel(LogLevel.Warn)) Debug.LogWarning("キャンバスがありません");
 
         //UIセンターを生成
-        m_UICenter = m_canvas.gameObject;
-        m_UICenter.transform.parent = transform;
-        var uicenter = m_UICenter.AddComponent<UICenter>();
+        GameObject uICenterObject = m_canvas.gameObject;
+        uICenterObject.transform.parent = transform;
+        m_uiCenter = uICenterObject.AddComponent<UICenter>();
         //クリアセンター作成
-        m_clearCenter = new GameObject();
-        m_clearCenter.transform.parent = transform;
-        m_clearCenter.AddComponent<ClearCenter>();
-        //プレイヤー、キャンバスをセット
-        uicenter.SetPlayer(m_player);
-        uicenter.SetCanvas(m_canvas);
+        GameObject clearCenter = new GameObject();
+        clearCenter.transform.parent = transform;
+        m_clearCenter = clearCenter.AddComponent<ClearCenter>();
+        //初期化
+        Initialize();
     }
+
+    /// <summary>
+    /// 初期化
+    /// </summary>
+    private void Initialize()
+    {
+        m_player.Initialize();
+        m_clearCenter.Initialize();
+        m_uiCenter.Initialize(m_player, m_canvas);
+    }
+
+    /// <summary>
+    /// インスタンス生成
+    /// </summary>
+    private void CreateInstance()
+    {
+        if(s_instance == null)
+        {
+            s_instance = this;
+        }else
+        {
+            Debug.LogWarning("PlayManagerが複数あります");
+        }
+    }
+
+    /// <summary>
+    /// インスタンス取得
+    /// </summary>
+    public static PlayManager Instance
+    {
+        get
+        {
+            if(s_instance != null)
+            {
+                return s_instance;
+            }
+            else
+            {
+                Debug.LogError("PlayManagerがありません");
+            }
+            return null;
+        }
+        
+    }
+
+    /// <summary>
+    /// 破壊時に現在のインスタンスも破壊
+    /// </summary>
+    private void OnDestroy()
+    {
+        s_instance = null;
+    }
+
 }

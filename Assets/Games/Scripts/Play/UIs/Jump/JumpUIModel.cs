@@ -1,6 +1,9 @@
 using R3;
 using UnityEngine;
 
+/// <summary>
+/// ƒWƒƒƒ“ƒvUIƒ‚ƒfƒ‹
+/// </summary>
 public class JumpUIModel : UIModel
 {
     [SerializeField]

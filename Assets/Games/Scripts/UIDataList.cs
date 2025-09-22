@@ -1,13 +1,36 @@
 using System.Collections.Generic;
 using UnityEngine;
+using static UnityEditor.ShaderGraph.Internal.KeywordDependentCollection;
 
-
+/// <summary>
+/// UIのデータを記録
+/// </summary>
 [CreateAssetMenu(menuName = "Scriptable/UIData")]
 public class UIDataList : ScriptableObject
 {
+    //オブジェクト名
     public static readonly string NAME = "UIDataList";
-
+    //インスタンスオブジェクト
+    private static UIDataList s_instance;
+    //格納してるUIData
     public List<UIData> m_list = new List<UIData>();
+
+    //インスタンス取得
+    public static UIDataList Instance
+    {
+        get
+        {
+            if (s_instance == null)
+            {
+                s_instance = Resources.Load<UIDataList>(NAME);
+                if (s_instance == null)
+                {
+                    if (LogConfig.UseUIDebugLog(LogLevel.Error)) Debug.LogError("ResourcesにUIデータリストがありません: " + NAME);
+                }
+            }
+            return s_instance;
+        }
+    }
 
     //対応UIを返す
     public UIData SearchData(UIType type)
@@ -16,8 +39,11 @@ public class UIDataList : ScriptableObject
         {
             if (uIData.Type == type) return uIData;
         }
+        if(LogConfig.UseUIDebugLog(LogLevel.Warn))Debug.LogWarning(type + "UIがデータベースに登録されていません");
         return null;
     }
+
+    
 }
 
 
@@ -46,6 +72,10 @@ public class UIData
     //描画位置
     [SerializeField]
     public Vector2 m_viewPosition;
+    //モデルデータ
+    [SerializeField]
+    UIModeldata m_modelData;
+
 
     //アクセッサー
     public UIType Type => m_type;
@@ -55,4 +85,5 @@ public class UIData
     public ButtonType ButtonType { get {  return m_buttonType; } set {  m_buttonType = value; } }
     public GameObject ViewObjct => m_viewObject;
     public Vector2 ViewPosition { get { return m_viewPosition; } set { m_viewPosition = value; } }
+    public UIModeldata ModelData { get {  return m_modelData; } }
 }

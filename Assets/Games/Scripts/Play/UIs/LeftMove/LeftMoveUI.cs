@@ -1,6 +1,9 @@
 using R3;
 using UnityEngine;
 
+/// <summary>
+/// ç∂à⁄ìÆUI
+/// </summary>
 public class LeftMoveUI : PlayUIElement
 {
     LeftMoveUIModel m_model;
@@ -20,6 +23,6 @@ public class LeftMoveUI : PlayUIElement
 
     public override UIModel MakeModel()
     {
-        return gameObject.AddComponent<LeftMoveUIModel>();
+        return new LeftMoveUIModel();
     }
 }

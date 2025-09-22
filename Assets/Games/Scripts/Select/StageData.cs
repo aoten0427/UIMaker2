@@ -1,18 +1,26 @@
-using System.Collections.Generic;
+ï»¿using System.Collections.Generic;
 using UnityEngine;
 
+/// <summary>
+/// ã‚¹ãƒ†ãƒ¼ã‚¸ã®ãƒ‡ãƒ¼ã‚¿
+/// </summary>
 public class StageData : MonoBehaviour
 {
-    //ƒV[ƒ“–¼
+    //ã‚·ãƒ¼ãƒ³å
     [SerializeField]
     string m_sceneName;
     public string SceneName { get { return m_sceneName; } }
-    //UI‚Ìİ’uêŠ
+    //UIã®è¨­ç½®å ´æ‰€
     List<UILocation> m_uis = new List<UILocation>();
+    //ã‚­ãƒ£ãƒ³ãƒã‚¹
+    Canvas m_canvas;
 
     void Start()
     {
-        //UI‚Ìİ’uêŠ‚ğæ“¾
+        //ã‚­ãƒ£ãƒ³ãƒã‚¹å–å¾—
+        m_canvas = GetComponentInParent<Canvas>();
+
+        //UIã®è¨­ç½®å ´æ‰€ã‚’å–å¾—
         foreach (Transform child in transform)
         {
             UILocation ui = child.GetComponent<UILocation>();
@@ -24,26 +32,28 @@ public class StageData : MonoBehaviour
     }
 
     /// <summary>
-    /// ƒXƒe[ƒWŠJnŒÄ‚Ño‚µ
+    /// ã‚¹ãƒ†ãƒ¼ã‚¸é–‹å§‹æ™‚å‘¼ã³å‡ºã—
     /// </summary>
     public void BeginPlay()
     {
         UIDataList list = Resources.Load<UIDataList>(UIDataList.NAME);
 
-        //ˆê“xƒAƒNƒeƒBƒuƒtƒ‰ƒO‚ğƒIƒt‚É
+        //ä¸€åº¦ã‚¢ã‚¯ãƒ†ã‚£ãƒ–ãƒ•ãƒ©ã‚°ã‚’ã‚ªãƒ•ã«
         foreach (UIData ui in list.m_list)
         {
             ui.Active = false;
         }
 
-        //İ’u‚³‚ê‚Ä‚¢‚éUI‚Ìƒf[ƒ^‚ğƒZƒbƒg
+        //è¨­ç½®ã•ã‚Œã¦ã„ã‚‹UIã®ãƒ‡ãƒ¼ã‚¿ã‚’ã‚»ãƒƒãƒˆ
         foreach(UILocation location in m_uis)
         {
             if (location.UIType == UIType.None) continue;
+
             UIData data = list.SearchData(location.UIType);
             data.Active = true;
             data.ButtonType = location.Button;
-            data.ViewPosition = location.Position;
+            //ã‚­ãƒ£ãƒ³ãƒã‚¹ã®ã‚¹ã‚±ãƒ¼ãƒ«ãƒ•ã‚¡ã‚¯ã‚¿ãƒ¼åˆ†åº§æ¨™å¤‰æ›´
+            data.ViewPosition = location.Position / m_canvas.scaleFactor;
         }
     }
 }

@@ -19,18 +19,45 @@ MonoBehaviour:
     m_active: 1
     m_buttonType: 3
     m_viewObject: {fileID: 6897880589173264202, guid: 9a6c76a94db05c34eb21a39c1235bf2c, type: 3}
-    m_viewPosition: {x: 800, y: 360}
+    m_viewPosition: {x: 243.75, y: -181.25}
+    m_modelData: {fileID: 11400000, guid: 497c52cae1308ac47a81214f9087a66f, type: 2}
   - m_type: 2
     m_name: Right
     m_cost: 1
     m_active: 1
     m_buttonType: 4
     m_viewObject: {fileID: 7742342520622410536, guid: d86469bbe5dad7548ac4db5e509cda9c, type: 3}
-    m_viewPosition: {x: 900, y: 360}
+    m_viewPosition: {x: 356.25, y: -181.25}
+    m_modelData: {fileID: 11400000, guid: 497c52cae1308ac47a81214f9087a66f, type: 2}
   - m_type: 3
     m_name: Jump
     m_cost: 1
-    m_active: 1
+    m_active: 0
     m_buttonType: 1
     m_viewObject: {fileID: 913010460664125742, guid: d21c7adebd57dda458acfa4b8c073f58, type: 3}
-    m_viewPosition: {x: 1000, y: 360}
+    m_viewPosition: {x: 300, y: -125}
+    m_modelData: {fileID: 0}
+  - m_type: 20
+    m_name: CountDown
+    m_cost: 1
+    m_active: 1
+    m_buttonType: 0
+    m_viewObject: {fileID: 7043025902953628427, guid: 68a722ba2e7dfe1418629904aa5c366b, type: 3}
+    m_viewPosition: {x: 0, y: 160}
+    m_modelData: {fileID: 11400000, guid: 2e7657acad014644c95873661e60ce80, type: 2}
+  - m_type: 14
+    m_name: HP
+    m_cost: 1
+    m_active: 1
+    m_buttonType: 0
+    m_viewObject: {fileID: 8073715231574969673, guid: eb319f0d41efffb4093223980f2d6725, type: 3}
+    m_viewPosition: {x: -289.375, y: 192.125}
+    m_modelData: {fileID: 0}
+  - m_type: 4
+    m_name: Attack
+    m_cost: 1
+    m_active: 1
+    m_buttonType: 6
+    m_viewObject: {fileID: 4554221082216550463, guid: 7996bf484ff11f3409918cc437baf61b, type: 3}
+    m_viewPosition: {x: -300, y: -181.25}
+    m_modelData: {fileID: 11400000, guid: df47777cfa0cf9b41972c2cc7d3096cf, type: 2}

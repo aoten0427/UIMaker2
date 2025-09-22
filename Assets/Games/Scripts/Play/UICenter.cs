@@ -1,17 +1,30 @@
 using UnityEngine;
+using UnityEngine.Rendering;
 
+/// <summary>
+/// PlaySceneでのUIを管理
+/// </summary>
 public class UICenter : MonoBehaviour
 {
+    public static readonly string NAME = "UICenter";
+
     //プレイヤー
     Player m_player;
     //キャンバス
     Canvas m_canvas;
 
-    public void SetPlayer(Player player) { m_player = player; }
-    public void SetCanvas(Canvas canvas) { m_canvas = canvas; }
-
-    private void Start()
+    private void Awake()
     {
+        gameObject.name = NAME;
+    }
+
+    /// <summary>
+    /// 初期化
+    /// </summary>
+    public void Initialize(Player player,Canvas canvas)
+    {
+        m_player = player;
+        m_canvas = canvas;
         LoadUIData();
     }
 
@@ -20,7 +33,8 @@ public class UICenter : MonoBehaviour
     /// </summary>
     void LoadUIData()
     {
-        UIDataList datas = Resources.Load<UIDataList>(UIDataList.NAME);
+        //データベース取得
+        UIDataList datas = UIDataList.Instance;
 
         foreach(UIData data in datas.m_list)
         {
@@ -30,11 +44,15 @@ public class UICenter : MonoBehaviour
             //UIの生成
             GameObject ui = CreateUI(data.Type);
             PlayUIElement playUIElement = ui.GetComponent<PlayUIElement>();
+            if (playUIElement == null) if(LogConfig.UseUIDebugLog(LogLevel.Error))Debug.LogError("[UICenter]PlayUIElementがついていません");
 
             //プレイヤーにボタンアクションを設定
             m_player.SetAction(data.ButtonType, Player.InputType.Hold, playUIElement.ButtonHoldAction);
             m_player.SetAction(data.ButtonType, Player.InputType.Press, playUIElement.ButtonPressAction);
             m_player.SetAction(data.ButtonType, Player.InputType.Release, playUIElement.ButtonReleaseAction);
+
+            //各UIデータにプレイヤーをセット
+            playUIElement.InitializePlayerData(m_player);
         }
     }
 
@@ -47,6 +65,7 @@ public class UICenter : MonoBehaviour
     {
         GameObject newObj = new GameObject();
         newObj.transform.parent = transform;
+        newObj.transform.localScale = Vector3.one;
         switch (type)
         {
             case UIType.None:
@@ -62,6 +81,7 @@ public class UICenter : MonoBehaviour
                 newObj.AddComponent<JumpUI>();
                 break;
             case UIType.Attack:
+                newObj.AddComponent<AttackUI>();
                 break;
             case UIType.Defense:
                 break;
@@ -83,6 +103,7 @@ public class UICenter : MonoBehaviour
                 break;
             // プレイヤーステータス
             case UIType.HP:
+                newObj.AddComponent<HPGageUI>();
                 break;
             case UIType.MP:
                 break;
@@ -95,7 +116,8 @@ public class UICenter : MonoBehaviour
             case UIType.ExperienceMeter:
                 break;
             // ゲームルール
-            case UIType.TimeRemaining:
+            case UIType.CountDown:
+                newObj.AddComponent<CountDownUI>();
                 break;
             case UIType.Score:
                 break;

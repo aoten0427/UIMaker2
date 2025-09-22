@@ -1,5 +1,8 @@
 using UnityEngine;
 
+/// <summary>
+/// ¶ˆÚ“®ƒrƒ…[
+/// </summary>
 public class LeftMoveUIView : UIView
 {
     RectTransform m_rectTransform;

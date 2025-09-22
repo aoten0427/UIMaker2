@@ -1,22 +1,22 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
 /// <summary>
-/// UI‚Ìİ’uêŠ
+/// UIã®è¨­ç½®å ´æ‰€
 /// </summary>
 public class UILocation : MonoBehaviour
 {
-    //©g‚Ìƒ{ƒ^ƒ“ƒ^ƒCƒv
+    //è‡ªèº«ã®ãƒœã‚¿ãƒ³ã‚¿ã‚¤ãƒ—
     [SerializeField]
     ButtonType m_buttonType;
     public ButtonType Button { get { return m_buttonType; } }
-    //ƒgƒ‰ƒ“ƒXƒtƒH[ƒ€
+    //ãƒˆãƒ©ãƒ³ã‚¹ãƒ•ã‚©ãƒ¼ãƒ 
     RectTransform m_rectTransform;
-    //À•W
+    //åº§æ¨™
     Vector2 m_position;
     public Vector2 Position { get { return m_position; } }
-    //“ü‚Á‚Ä‚¢‚é‚à‚Ì
+    //å…¥ã£ã¦ã„ã‚‹ã‚‚ã®
     MoveSelectUIElement m_moveSelectUI;
-    //UIƒ^ƒCƒv
+    //UIã‚¿ã‚¤ãƒ—
     private UIType m_uiType;
     public UIType UIType { get { return m_uiType; } set { m_uiType = value; } }
 
@@ -24,66 +24,80 @@ public class UILocation : MonoBehaviour
     private void Awake()
     {
         m_rectTransform = GetComponent<RectTransform>();
-        if (m_rectTransform == null) Debug.LogWarning("RectTransform‚ª‚ ‚è‚Ü‚¹‚ñ");
+        if (m_rectTransform == null && LogConfig.UseLogLevel(LogLevel.Warn)) Debug.LogWarning("RectTransformãŒã‚ã‚Šã¾ã›ã‚“");
         m_position = m_rectTransform.anchoredPosition;
 
         RegisterToMouseFollowers();
     }
 
     /// <summary>
-    /// UIƒf[ƒ^‚ÉƒCƒxƒ“ƒg‚ğİ’è
+    /// UIãƒ‡ãƒ¼ã‚¿ã«ã‚¤ãƒ™ãƒ³ãƒˆã‚’è¨­å®š
     /// </summary>
     void RegisterToMouseFollowers()
     {
-        // ƒV[ƒ““à‚Ì‚·‚×‚Ä‚ÌMouseFollower‚ğŒŸõ
+        // ã‚·ãƒ¼ãƒ³å†…ã®ã™ã¹ã¦ã®MouseFollowerã‚’æ¤œç´¢
         SelectUIElement[] allFollowers = Object.FindObjectsByType<SelectUIElement>(FindObjectsSortMode.None);
 
         foreach (SelectUIElement element in allFollowers)
         {
-            //ƒCƒxƒ“ƒg‚ğ“o˜^
+            //ã‚¤ãƒ™ãƒ³ãƒˆã‚’ç™»éŒ²
             element.OnDragEndEvent += OnDragEndHandler;
         }
     }
 
     /// <summary>
-    /// UIƒf[ƒ^‚ğÁ‹
+    /// UIãƒ‡ãƒ¼ã‚¿ã‚’æ¶ˆå»
     /// </summary>
     public void DeleteUIData() { m_moveSelectUI = null; m_uiType = UIType.None; }
 
     private void OnDragEndHandler(MoveSelectUIElement follower)
     {
+        if (!gameObject.activeInHierarchy) return;
         if (IsWithinAcceptanceRange(follower.GetComponent<RectTransform>()))
         {
             follower.transform.position = transform.position;
             follower.transform.SetParent(transform, true);
             follower.m_location = this;
             m_uiType = follower.UIType;
+            m_moveSelectUI = follower;
         }
     }
 
-        // w’è‚³‚ê‚½RectTransform‚ªó‚¯“ü‚ê”ÍˆÍ“à‚É‚ ‚é‚©ƒ`ƒFƒbƒN
+    /// <summary>
+    /// æŒ‡å®šã•ã‚ŒãŸRectTransformãŒå—ã‘å…¥ã‚Œç¯„å›²å†…ã«ã‚ã‚‹ã‹ãƒã‚§ãƒƒã‚¯
+    /// WorldSpaceã‚­ãƒ£ãƒ³ãƒã‚¹ãŒScreenSpace-Overlayã®å­ã§ã‚ã‚‹æ§‹æˆã«å¯¾å¿œ
+    /// </summary>
     private bool IsWithinAcceptanceRange(RectTransform otherRect)
     {
         if (m_moveSelectUI) return false;
 
-        // —¼•û‚ÌRectTransform‚Ì’†SˆÊ’u‚ğƒ[ƒ‹ƒhÀ•W‚Åæ“¾
+        // è¦ªã®ScreenSpace-Overlayã‚­ãƒ£ãƒ³ãƒã‚¹ã®ã‚¹ã‚±ãƒ¼ãƒ«ãƒ•ã‚¡ã‚¯ã‚¿ãƒ¼ã‚’å–å¾—
+        Canvas rootCanvas = m_rectTransform.GetComponentInParent<Canvas>();
+        while (rootCanvas.transform.parent != null && rootCanvas.transform.parent.GetComponent<Canvas>() != null)
+        {
+            rootCanvas = rootCanvas.transform.parent.GetComponent<Canvas>();
+        }
+        
+        float canvasScaleFactor = rootCanvas.scaleFactor;
+
+        // ä¸¡æ–¹ã®ä½ç½®ã‚’å–å¾—ï¼ˆåŒã˜ã‚¹ã‚±ãƒ¼ãƒ«ç©ºé–“å†…ï¼‰
         Vector3 thisCenter = m_rectTransform.position;
         Vector3 otherCenter = otherRect.position;
 
-        // ŒÅ’èƒIƒuƒWƒFƒNƒg‚Ì•‚Æ‚‚³‚Ì”¼•ªió‚¯“ü‚ê”ÍˆÍj
-        Vector2 thisSize = m_rectTransform.rect.size * m_rectTransform.localScale;
+        // ã‚µã‚¤ã‚ºè¨ˆç®—ï¼ˆãƒ«ãƒ¼ãƒˆã‚­ãƒ£ãƒ³ãƒã‚¹ã®ã‚¹ã‚±ãƒ¼ãƒ«ãƒ•ã‚¡ã‚¯ã‚¿ãƒ¼ã‚’è€ƒæ…®ï¼‰
+        Vector2 thisSize = m_rectTransform.rect.size * m_rectTransform.lossyScale;
         float halfWidth = thisSize.x * 0.5f;
         float halfHeight = thisSize.y * 0.5f;
 
-        Vector2 otherSize = otherRect.rect.size * otherRect.localScale;
+        Vector2 otherSize = otherRect.rect.size * otherRect.lossyScale;
         float otherWidth = otherSize.x * 0.3f;
-        float otherHeidht = otherSize.y * 0.3f;
+        float otherHeight = otherSize.y * 0.3f;
 
-        // X²‚ÆY²‚Ì‹——£‚ğŒvZ
+        // Xè»¸ã¨Yè»¸ã®è·é›¢ã‚’è¨ˆç®—
         float distanceX = Mathf.Abs(thisCenter.x - otherCenter.x) - otherWidth;
-        float distanceY = Mathf.Abs(thisCenter.y - otherCenter.y) - otherHeidht;
+        float distanceY = Mathf.Abs(thisCenter.y - otherCenter.y) - otherHeight;
 
-        // —¼•û‚Ì‹——£‚ªó‚¯“ü‚ê”ÍˆÍ“à‚É‚ ‚é‚©ƒ`ƒFƒbƒN
+        // ä¸¡æ–¹ã®è·é›¢ãŒå—ã‘å…¥ã‚Œç¯„å›²å†…ã«ã‚ã‚‹ã‹ãƒã‚§ãƒƒã‚¯
         return distanceX <= halfWidth && distanceY <= halfHeight;
     }
 }

@@ -1,54 +1,84 @@
 using R3;
 using UnityEngine;
 
+/// <summary>
+/// å³ç§»å‹•ãƒ¢ãƒ‡ãƒ«
+/// </summary>
 public class RightMoveUIModel : UIModel
 {
-    //ˆÚ“®ƒXƒs[ƒh
-    float m_speed = 4.0f;
-    float m_maxSpeed = 8.0f;
-    float m_acceleration = 60.0f;
-    float m_airSpeed = 0.5f;
-    float m_deceleration = 30.0f;
-    //‰Ÿ‚µ‚½‚Ì‚ğView‚É“`‚¦‚é‚½‚ß‚Ì•Ï”
-    ReactiveProperty<bool> m_isPush = new ReactiveProperty<bool>(false);
-    public Observable<bool> Pushed => m_isPush;//ŠO•”—p
+    /// <summary>
+    /// ç§»å‹•ãƒ‘ãƒ©ãƒ¡ãƒ¼ã‚¿ãƒ¼
+    /// </summary>
+    [CreateAssetMenu(menuName = "Scriptable/UIModelData/MoveData")]
+    public class MoveData : UIModeldata
+    {
+        //ç§»å‹•ãƒ‘ãƒ©ãƒ¡ãƒ¼ã‚¿ãƒ¼
+        public float m_speed = 4.0f;//ç§»å‹•é€Ÿåº¦
+        public float m_maxSpeed = 8.0f;//æœ€å¤§é€Ÿåº¦
+        public float m_acceleration = 60.0f;//åˆæœŸåŒ–é€Ÿåº¦
+        public float m_airSpeed = 0.5f;//ç©ºä¸­ç§»å‹•å‰²åˆ
+        public float m_deceleration = 30.0f;//æ¸›é€Ÿé€Ÿåº¦
+    }
 
+    //ç§»å‹•ãƒ‡ãƒ¼ã‚¿
+    MoveData m_data;
+    //é€šçŸ¥
+    ReactiveProperty<bool> m_isPush = new ReactiveProperty<bool>(false);
+    public Observable<bool> Pushed => m_isPush;
+
+    public override void Initialize()
+    {
+        m_data = GetModelData<MoveData>();
+    }
+
+    /// <summary>
+    /// æŠ¼ã•ã‚Œã¦ã„ãŸç§»å‹•ã™ã‚‹
+    /// </summary>
+    /// <param name="player"></param>
     public override void ButtonHoldAction(Player player)
     {
         Rigidbody2D rb = player.m_rigidbody;
         Vector2 vel = rb.linearVelocity;
 
-        //’nãA‹ó’†‚ÅƒXƒs[ƒh‚ğ•Ï‰»
-        float speed = player.m_isGrounded ? m_speed : m_speed * m_airSpeed;
-        speed *= m_acceleration;
+        //åœ°ä¸Šã€ç©ºä¸­ã§ã‚¹ãƒ”ãƒ¼ãƒ‰å¤‰æ›
+        float speed = player.m_isGrounded ? m_data.m_speed : m_data.m_speed * m_data.m_airSpeed;
+        speed *= m_data.m_acceleration;
 
-        // ‘¬“x§ŒÀ•t‚«‚Ì‰Á‘¬
-        if (vel.x > -m_maxSpeed)
+        //æœ€å¤§å€¤è¨­å®š
+        if (vel.x > -m_data.m_maxSpeed)
         {
-            var forceToApply = Mathf.Min(speed * Time.fixedDeltaTime,
-                m_maxSpeed - Mathf.Abs(vel.x));
+            var forceToApply = Mathf.Min(speed * Time.deltaTime,
+                m_data.m_maxSpeed - Mathf.Abs(vel.x));
             rb.AddForce(new Vector2(forceToApply, 0), ForceMode2D.Force);
         }
     }
 
+    /// <summary>
+    /// æŠ¼ã•ã‚ŒãŸã®ã‚’æ„ŸçŸ¥
+    /// </summary>
+    /// <param name="player"></param>
     public override void ButtonPressAction(Player player)
     {
         if (!player.m_isMove) return;
 
-        //’Ê’m
+        //æŠ¼ã—ãŸã®ã‚’é€šçŸ¥
         m_isPush.Value = true;
 
-        // ‘¦À‚É­‚µ‰Á‘¬
+        //åˆæœŸåŠ é€Ÿ
         Rigidbody2D rigidbody = player.m_rigidbody;
         if (rigidbody != null)
         {
-            float instantBoost = m_speed * 0.3f;
+            float instantBoost = m_data.m_speed * 0.3f;
             rigidbody.AddForce(new Vector2(instantBoost, 0), ForceMode2D.Impulse);
         }
 
         AnimatorSet(player, true);
     }
 
+    /// <summary>
+    /// é›¢ã•ã‚ŒãŸã®ã‚’æ„ŸçŸ¥
+    /// </summary>
+    /// <param name="player"></param>
     public override void ButtonReleaseAction(Player player)
     {
         m_isPush.Value = false;
@@ -58,7 +88,7 @@ public class RightMoveUIModel : UIModel
     }
 
     /// <summary>
-    /// Œ¸‘¬ˆ—
+    /// æ¸›é€Ÿå‡¦ç†
     /// </summary>
     /// <param name="player"></param>
     private void ApplyDeceleration(Player player)
@@ -67,15 +97,20 @@ public class RightMoveUIModel : UIModel
 
         Vector2 currentVelocity = rigidbody.linearVelocity;
 
-        // ‰E•ûŒü‚Ì‘¬“x‚Ì‚İŒ¸‘¬
+        
         if (currentVelocity.x < 0)
         {
-            var decelerationForce = Mathf.Min(m_deceleration * Time.fixedDeltaTime,
+            var decelerationForce = Mathf.Min(m_data.m_deceleration * Time.deltaTime,
                 Mathf.Abs(currentVelocity.x));
             rigidbody.AddForce(new Vector2(-decelerationForce, 0), ForceMode2D.Force);
         }
     }
 
+    /// <summary>
+    /// ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³
+    /// </summary>
+    /// <param name="player"></param>
+    /// <param name="move"></param>
     private void AnimatorSet(Player player, bool move)
     {
         SpriteRenderer spriteRenderer = player.GetComponent<SpriteRenderer>();

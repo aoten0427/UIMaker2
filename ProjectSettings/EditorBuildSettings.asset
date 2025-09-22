@@ -12,8 +12,17 @@ EditorBuildSettings:
     path: Assets/Games/Scenes/Select.unity
     guid: e73b25724d4a3b845940e614decf0715
   - enabled: 1
-    path: Assets/Games/Scenes/TestPlay.unity
+    path: Assets/Games/Scenes/Stage/01Stage.unity
     guid: 10da3b00886710f4dafd3041838bfe68
+  - enabled: 1
+    path: Assets/Games/Scenes/Stage/02Stage.unity
+    guid: 9e1b89c162a196a4291f5aa3ae46745c
+  - enabled: 1
+    path: Assets/Games/Scenes/Stage/03Stage.unity
+    guid: 1b51e9837ea3e1d45a8ecca6ae8b7092
+  - enabled: 1
+    path: Assets/Games/Scenes/Result.unity
+    guid: 39c1a4a0b698c4949a50c8e8a0c44e2d
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0

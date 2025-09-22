@@ -1,6 +1,9 @@
 using R3;
 using UnityEngine;
 
+/// <summary>
+/// ƒWƒƒƒ“ƒvUI
+/// </summary>
 public class JumpUI : PlayUIElement
 {
     JumpUIModel m_model;
@@ -20,6 +23,6 @@ public class JumpUI : PlayUIElement
 
     public override UIModel MakeModel()
     {
-        return gameObject.AddComponent<JumpUIModel>();
+        return new JumpUIModel();
     }
 }

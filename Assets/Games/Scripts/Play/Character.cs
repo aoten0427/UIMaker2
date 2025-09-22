@@ -1,6 +1,10 @@
 using System.Data.Common;
+using Unity.VisualScripting;
 using UnityEngine;
 
+/// <summary>
+/// キャラクター基礎
+/// </summary>
 public class Character : MonoBehaviour
 {
     public Rigidbody2D m_rigidbody { get; set; }
@@ -29,7 +33,11 @@ public class Character : MonoBehaviour
     public int m_jumpCount { get; set; }
     public int m_maxJumpCount { get; set; }
 
-    public void Awake()
+
+    /// <summary>
+    /// 初期化
+    /// </summary>
+    public void Initialize()
     {
         m_rigidbody = GetComponent<Rigidbody2D>();
         m_direction = Vector2.right;
@@ -89,7 +97,16 @@ public class Character : MonoBehaviour
 
     }
 
-    // デバッグ用のGizmo表示
+    /// <summary>
+    /// ダメージ処理
+    /// </summary>
+    /// <param name="damagebox"></param>
+    public virtual void Damage(DamageBox damagebox)
+    {
+
+    }
+
+    // デバッグ用のGizmo
     void OnDrawGizmosSelected()
     {
         Vector2 checkPosition = (Vector2)transform.position + m_groundCheckOffset;
