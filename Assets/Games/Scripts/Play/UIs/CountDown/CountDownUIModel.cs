@@ -6,12 +6,7 @@ using UnityEngine;
 /// </summary>
 public class CountDownUIModel : UIModel
 {
-    //データ
-    [CreateAssetMenu(menuName = "Scriptable/UIModelData/CountDown")]
-    private class CountDownData : UIModeldata
-    {
-        [SerializeField]public int m_beginCount = 10;//開始時間
-    }
+    
 
 
     //カウント

@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class RightMoveUIView : UIView
+public class ButtonUIView : UIView
 {
     RectTransform m_rectTransform;
 

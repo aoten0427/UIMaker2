@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 39fa45e6d5a4ad442b1114dd85334c15, type: 3}
+  m_Name: NormalAttackData
+  m_EditorClassIdentifier: 
+  attackObject: {fileID: 5813115622118633475, guid: 73eba5c53abbd8c4790acad91f9150b2, type: 3}
+  attackOffset: {x: 0.3, y: 0}
+  interval: 1

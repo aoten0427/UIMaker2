@@ -7,13 +7,13 @@ using UnityEngine;
 public class LeftMoveUI : PlayUIElement
 {
     LeftMoveUIModel m_model;
-    LeftMoveUIView m_view;
+    ButtonUIView m_view;
 
     private void Awake()
     {
         base.Initialize(UIType.Left);
         m_model = GetModel<LeftMoveUIModel>();
-        m_view = GetView<LeftMoveUIView>();
+        m_view = GetView<ButtonUIView>();
 
         //押された通知をセットさせる
         m_model.Pushed.DistinctUntilChanged().

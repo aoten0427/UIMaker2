@@ -24,7 +24,16 @@ public class JumpUIModel : UIModel
         }
         //’Ê’m
         m_isPush.Value = true;
+
+        AnimatorSet(player);
     }
 
-    
+    private void AnimatorSet(Player player)
+    {
+        SpriteRenderer spriteRenderer = player.GetComponent<SpriteRenderer>();
+        Animator animator = player.PlayerAnimator;
+        if (spriteRenderer == null) return;
+        if (animator == null) return;
+        animator.SetTrigger("Jump");
+    }
 }

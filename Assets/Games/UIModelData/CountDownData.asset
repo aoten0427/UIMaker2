@@ -9,9 +9,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 0}
-  m_Name: NormalAttack
-  m_EditorClassIdentifier: Assembly-CSharp::AttackUIModel/AttackModeldata
-  attackObject: {fileID: 5813115622118633475, guid: 73eba5c53abbd8c4790acad91f9150b2, type: 3}
-  attackOffset: {x: 0.3, y: 0}
-  interval: 1
+  m_Script: {fileID: 11500000, guid: c60d3dc2283f3e643ac1375a5115dd6f, type: 3}
+  m_Name: CountDownData
+  m_EditorClassIdentifier: 
+  m_beginCount: 10

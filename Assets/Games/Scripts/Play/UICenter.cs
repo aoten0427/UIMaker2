@@ -61,7 +61,7 @@ public class UICenter : MonoBehaviour
     /// </summary>
     /// <param name="type"></param>
     /// <returns></returns>
-    public GameObject CreateUI(UIType type)
+    GameObject CreateUI(UIType type)
     {
         GameObject newObj = new GameObject();
         newObj.transform.parent = transform;
