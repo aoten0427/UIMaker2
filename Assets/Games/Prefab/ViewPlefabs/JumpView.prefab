@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 5926407505773613286}
   - component: {fileID: 5652980647498947515}
   - component: {fileID: 2048741524189784964}
-  - component: {fileID: -8370870946319284025}
+  - component: {fileID: 3792581327130080}
   m_Layer: 5
   m_Name: JumpView
   m_TagString: Untagged
@@ -76,7 +76,7 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &-8370870946319284025
+--- !u!114 &3792581327130080
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -85,6 +85,6 @@ MonoBehaviour:
   m_GameObject: {fileID: 913010460664125742}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a1ba4fe62bfd80141b7b6887ae066eb6, type: 3}
+  m_Script: {fileID: 11500000, guid: 88999e31e95bf264e88f75ff5c605c5a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 

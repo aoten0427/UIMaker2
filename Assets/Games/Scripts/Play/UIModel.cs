@@ -39,6 +39,7 @@ public abstract class UIModel
     }
 }
 
+
 /// <summary>
 /// モデルデータ基底クラス
 /// </summary>

@@ -48,7 +48,7 @@ public class Character : MonoBehaviour
     }
 
     /// <summary>
-    /// 地面状態の更新（毎フレーム実行）
+    /// 地面状態の更新
     /// </summary>
     protected virtual void UpdateGroundState()
     {

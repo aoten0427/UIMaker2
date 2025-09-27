@@ -6,7 +6,7 @@ using UnityEngine;
 public abstract class UIView : MonoBehaviour
 {
     //İ’u‚³‚ê‚éêŠ
-    private Vector2 m_mainPosition;
+    private Vector2 m_mainPosition = new Vector2(0,0);
     public Vector2 MainPosition { get {  return m_mainPosition; } set { m_mainPosition = value; } }
 
     /// <summary>

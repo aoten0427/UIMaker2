@@ -64,7 +64,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -132,8 +132,8 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 200
-        height: 300
+        width: 20
+        height: 30
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -152,10 +152,10 @@ TextureImporter:
       name: Numbers_1
       rect:
         serializedVersion: 2
-        x: 200
+        x: 20
         y: 0
-        width: 200
-        height: 300
+        width: 20
+        height: 30
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -174,10 +174,10 @@ TextureImporter:
       name: Numbers_2
       rect:
         serializedVersion: 2
-        x: 400
+        x: 40
         y: 0
-        width: 200
-        height: 300
+        width: 20
+        height: 30
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -196,10 +196,10 @@ TextureImporter:
       name: Numbers_3
       rect:
         serializedVersion: 2
-        x: 600
+        x: 60
         y: 0
-        width: 200
-        height: 300
+        width: 20
+        height: 30
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -218,10 +218,10 @@ TextureImporter:
       name: Numbers_4
       rect:
         serializedVersion: 2
-        x: 800
+        x: 80
         y: 0
-        width: 200
-        height: 300
+        width: 20
+        height: 30
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -240,10 +240,10 @@ TextureImporter:
       name: Numbers_5
       rect:
         serializedVersion: 2
-        x: 1000
+        x: 100
         y: 0
-        width: 200
-        height: 300
+        width: 20
+        height: 30
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -262,10 +262,10 @@ TextureImporter:
       name: Numbers_6
       rect:
         serializedVersion: 2
-        x: 1200
+        x: 120
         y: 0
-        width: 200
-        height: 300
+        width: 20
+        height: 30
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -284,10 +284,10 @@ TextureImporter:
       name: Numbers_7
       rect:
         serializedVersion: 2
-        x: 1400
+        x: 140
         y: 0
-        width: 200
-        height: 300
+        width: 20
+        height: 30
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -306,10 +306,10 @@ TextureImporter:
       name: Numbers_8
       rect:
         serializedVersion: 2
-        x: 1600
+        x: 160
         y: 0
-        width: 200
-        height: 300
+        width: 20
+        height: 30
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -328,10 +328,10 @@ TextureImporter:
       name: Numbers_9
       rect:
         serializedVersion: 2
-        x: 1800
+        x: 180
         y: 0
-        width: 200
-        height: 300
+        width: 20
+        height: 30
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -350,7 +350,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 86bd741976df6504fb8bd7d7b229e810
+    spriteID: b9a398b834a8c504fb61fcb3e1f6d853
     internalID: 0
     vertices: []
     indices: 

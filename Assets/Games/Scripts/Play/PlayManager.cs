@@ -7,6 +7,8 @@ public class PlayManager : MonoBehaviour
 {
     private static PlayManager s_instance = null;
 
+
+    #region 変数
     //プレイヤー
     [SerializeField]
     Player m_player;
@@ -14,16 +16,25 @@ public class PlayManager : MonoBehaviour
     Canvas m_canvas;
     //UIセンター
     UICenter m_uiCenter;
-    public UICenter UICenter => m_uiCenter;
+    
     //クリアセンター
     ClearCenter m_clearCenter;
-    public ClearCenter ClearCenter => m_clearCenter;
+    
+    #endregion
 
+    #region プロパティ
+    public UICenter UICenter => m_uiCenter;
+    public ClearCenter ClearCenter => m_clearCenter;
+    #endregion
+
+
+
+    #region 初期化
     private void Awake()
     {
         CreateInstance();
 
-        if (m_player == null&&LogConfig.UseLogLevel(LogLevel.Warn)) Debug.LogWarning("プレイヤーがいません");
+        if (m_player == null && LogConfig.UseLogLevel(LogLevel.Warn)) Debug.LogWarning("プレイヤーがいません");
         if (m_canvas == null && LogConfig.UseLogLevel(LogLevel.Warn)) Debug.LogWarning("キャンバスがありません");
 
         //UIセンターを生成
@@ -47,16 +58,19 @@ public class PlayManager : MonoBehaviour
         m_clearCenter.Initialize();
         m_uiCenter.Initialize(m_player, m_canvas);
     }
+    #endregion
 
+    #region インスタンス
     /// <summary>
     /// インスタンス生成
     /// </summary>
     private void CreateInstance()
     {
-        if(s_instance == null)
+        if (s_instance == null)
         {
             s_instance = this;
-        }else
+        }
+        else
         {
             Debug.LogWarning("PlayManagerが複数あります");
         }
@@ -69,7 +83,7 @@ public class PlayManager : MonoBehaviour
     {
         get
         {
-            if(s_instance != null)
+            if (s_instance != null)
             {
                 return s_instance;
             }
@@ -79,15 +93,19 @@ public class PlayManager : MonoBehaviour
             }
             return null;
         }
-        
-    }
 
+    }
+    #endregion
+
+
+    #region 破壊時 
     /// <summary>
     /// 破壊時に現在のインスタンスも破壊
     /// </summary>
     private void OnDestroy()
     {
         s_instance = null;
-    }
+    } 
+    #endregion
 
 }

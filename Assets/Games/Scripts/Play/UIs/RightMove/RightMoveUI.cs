@@ -7,13 +7,13 @@ using UnityEngine;
 public class RightMoveUI : PlayUIElement
 {
     RightMoveUIModel m_model;
-    RightMoveUIView m_view;
+    ButtonUIView m_view;
 
     private void Awake()
     {
         base.Initialize(UIType.Right);
         m_model = GetModel<RightMoveUIModel>();
-        m_view = GetView<RightMoveUIView>();
+        m_view = GetView<ButtonUIView>();
 
         //押された通知をセットさせる
         m_model.Pushed.DistinctUntilChanged().

@@ -10,7 +10,7 @@ public class LeftMoveUIModel : UIModel
 
 
     //移動パラメーター
-    RightMoveUIModel.MoveData m_data;
+    MoveData m_data;
     //通知
     ReactiveProperty<bool> m_isPush = new ReactiveProperty<bool>(false);
     public Observable<bool> Pushed => m_isPush;

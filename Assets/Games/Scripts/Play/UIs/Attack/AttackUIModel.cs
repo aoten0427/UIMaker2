@@ -5,25 +5,15 @@ using UnityEngine;
 /// </summary>
 public class AttackUIModel : UIModel
 {
-    /// <summary>
-    /// 攻撃用データ
-    /// </summary>
-    [CreateAssetMenu(menuName = "Scriptable/UIModelData/NormalAttack")]
-    public class AttackModeldata : UIModeldata
-    {
-        [SerializeField] public GameObject attackObject;//攻撃オブジェクト
-        [SerializeField] public Vector2 attackOffset = new Vector2(0.3f, 0);//攻撃位置
-        [SerializeField] public float interval = 1.0f;//インターバル
-    }
 
     //データ
-    private AttackModeldata m_data;
+    private NormalAttackData m_data;
     float m_intervalTimer = 0;
 
 
     public override void Initialize()
     {
-        m_data = GetModelData<AttackModeldata>();
+        m_data = GetModelData<NormalAttackData>();
     }
 
     public override void Update()

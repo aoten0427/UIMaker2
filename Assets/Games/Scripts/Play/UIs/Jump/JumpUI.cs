@@ -7,13 +7,13 @@ using UnityEngine;
 public class JumpUI : PlayUIElement
 {
     JumpUIModel m_model;
-    JumpUIView m_view;
+    ButtonUIView m_view;
 
     private void Awake()
     {
         base.Initialize(UIType.Jump);
         m_model = GetModel<JumpUIModel>();
-        m_view = GetView<JumpUIView>();
+        m_view = GetView<ButtonUIView>();
 
         //押された通知をセットさせる
         m_model.Pushed.DistinctUntilChanged().
