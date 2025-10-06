@@ -20,7 +20,7 @@ public class SelectUIElementView : MonoBehaviour
         switch (m_iconColor)
         {
             case IconColor.Button:
-                m_iconColorImage.color = Color.red;
+                m_iconColorImage.color = new Color(1, 0.3921569f, 0,1);
                 break;
             case IconColor.Gage:
                 m_iconColorImage.color= Color.green;

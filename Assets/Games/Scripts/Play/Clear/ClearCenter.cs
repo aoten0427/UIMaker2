@@ -13,6 +13,8 @@ public class ClearCenter:MonoBehaviour
     public static readonly string NAME = "ClearCenter";
     //生成クリアチェッカー
     List<ClearChecker> m_clearCheckers = new List<ClearChecker>();
+    //クリアデータ
+    ClearData m_clearData;
 
     /// <summary>
     /// 
@@ -22,9 +24,9 @@ public class ClearCenter:MonoBehaviour
         gameObject.name = NAME;
     }
 
-    public void Initialize()
+    public void Initialize(ClearData cleardata = null)
     {
-
+        m_clearData = cleardata;
     }
 
     /// <summary>
@@ -82,8 +84,7 @@ public class ClearCenter:MonoBehaviour
     /// <param name="isclear"></param>
     public void SaveClearData(bool isclear)
     {
-        int clear = isclear ? 1 : 0;
-        ClearData.SaveData(clear);
+        m_clearData.IsClear = isclear;
 
         //todo終了処理
 

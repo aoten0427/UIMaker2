@@ -18,7 +18,7 @@ public class SelectManager : MonoBehaviour
     //選択ステージ番号
     [SerializeField]int m_selectNumber;
     //ステージプレハブ設置場所
-    readonly Vector2 STAGE_POSITION = new Vector2(-30, 5);
+    readonly Vector2 STAGE_POSITION = new Vector2(40, 0);
 
 
     private void Awake()
@@ -42,15 +42,6 @@ public class SelectManager : MonoBehaviour
     }
 
     /// <summary>
-    /// ステージをセレクト
-    /// </summary>
-    void StageSelect()
-    {
-        m_selectStage.BeginPlay();
-        SceneManager.LoadScene(m_selectStage.SceneName);
-    }
-
-    /// <summary>
     /// ステージ選択
     /// </summary>
     void PickStage()
@@ -65,7 +56,7 @@ public class SelectManager : MonoBehaviour
         }
         if(Input.GetKeyDown(KeyCode.Space))
         {
-            StageSelect();
+            LoadPlay();
         }
     }
 
@@ -86,5 +77,16 @@ public class SelectManager : MonoBehaviour
         m_selectStage.GetComponent<RectTransform>().anchoredPosition = STAGE_POSITION;
         //ステージ番号更新
         m_selectNumber = n;
+    }
+
+    public void LoadTitle()
+    {
+        SceneManager.LoadScene("Title");
+    }
+
+    public void LoadPlay()
+    {
+        m_selectStage.BeginPlay();
+        SceneManager.LoadScene(m_selectStage.SceneName);
     }
 }

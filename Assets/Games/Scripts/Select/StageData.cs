@@ -7,13 +7,16 @@ using UnityEngine;
 public class StageData : MonoBehaviour
 {
     //シーン名
-    [SerializeField]
-    string m_sceneName;
+    [SerializeField]string m_sceneName;
     public string SceneName { get { return m_sceneName; } }
     //UIの設置場所
     List<UILocation> m_uis = new List<UILocation>();
     //キャンバス
     Canvas m_canvas;
+    //評価コスト
+    [SerializeField]int[] m_evaluationCost = new int[3] { 3,2,1};
+    //クリアデータ
+    [SerializeField] ClearData m_clearData;
 
     void Start()
     {
@@ -29,6 +32,9 @@ public class StageData : MonoBehaviour
                 m_uis.Add(ui);
             }
         }
+
+        if (m_clearData == null) m_clearData = ClearData.Instance;
+        
     }
 
     /// <summary>
@@ -36,14 +42,20 @@ public class StageData : MonoBehaviour
     /// </summary>
     public void BeginPlay()
     {
-        UIDataList list = Resources.Load<UIDataList>(UIDataList.NAME);
+        //クリアデータにコストを記録
+        m_clearData.EvaluationCost[0] = m_evaluationCost[0];
+        m_clearData.EvaluationCost[1] = m_evaluationCost[1];
+        m_clearData.EvaluationCost[2] = m_evaluationCost[2];
 
+
+        UIDataList list = Resources.Load<UIDataList>(UIDataList.NAME);
         //一度アクティブフラグをオフに
         foreach (UIData ui in list.m_list)
         {
             ui.Active = false;
         }
 
+        int useCost = 0;
         //設置されているUIのデータをセット
         foreach(UILocation location in m_uis)
         {
@@ -54,6 +66,9 @@ public class StageData : MonoBehaviour
             data.ButtonType = location.Button;
             //キャンバスのスケールファクター分座標変更
             data.ViewPosition = location.Position / m_canvas.scaleFactor;
+            //コストを加算
+            useCost += data.Cost;
         }
+        m_clearData.UseCost = useCost;
     }
 }

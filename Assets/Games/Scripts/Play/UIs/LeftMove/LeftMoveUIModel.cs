@@ -7,8 +7,6 @@ using static RightMoveUIModel;
 /// </summary>
 public class LeftMoveUIModel : UIModel
 {
-
-
     //移動パラメーター
     MoveData m_data;
     //通知
@@ -83,15 +81,15 @@ public class LeftMoveUIModel : UIModel
     /// <param name="player"></param>
     private void ApplyDeceleration(Player player)
     {
+        if (!player.m_isGrounded) return;
         Rigidbody2D rigidbody = player.m_rigidbody;
 
         Vector2 currentVelocity = rigidbody.linearVelocity;
 
-        if (currentVelocity.x < 0)
+        if (Mathf.Abs(currentVelocity.x) > 0)
         {
-            var decelerationForce = Mathf.Min(m_data.m_deceleration * Time.deltaTime,
-                Mathf.Abs(currentVelocity.x));
-            rigidbody.AddForce(new Vector2(decelerationForce, 0), ForceMode2D.Force);
+            var decelerationForce = Mathf.Abs(currentVelocity.x) * m_data.m_deceleration;
+            rigidbody.AddForce(new Vector2(decelerationForce, 0), ForceMode2D.Impulse);
         }
     }
 
@@ -102,11 +100,6 @@ public class LeftMoveUIModel : UIModel
     /// <param name="move"></param>
     private void AnimatorSet(Player player,bool move)
     {
-        SpriteRenderer spriteRenderer = player.GetComponent<SpriteRenderer>();
-        Animator animator = player.PlayerAnimator;
-        if (spriteRenderer == null) return;
-        if (animator == null) return;
-        spriteRenderer.flipX = true;
-        animator.SetBool("Walk", move);
+        player.PlayerView.Walk(move,false);
     }
 }

@@ -11,7 +11,7 @@ public class PlayerView : MonoBehaviour
     SpriteRenderer m_spriteRenderer;
     public SpriteRenderer PlayerSpriteRender { get { return m_spriteRenderer; } }
 
-    void Initialize()
+    public void Initialize()
     {
         m_spriteRenderer = gameObject.GetComponent<SpriteRenderer>();
         if (m_spriteRenderer == null) Debug.LogWarning("プレイヤーにSpiteRenderがありません");
@@ -19,15 +19,16 @@ public class PlayerView : MonoBehaviour
         if (m_animator == null) Debug.LogWarning("プレイヤーにアニメーターがありません");
     }
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public void Walk(bool isWaking,bool isRight)
     {
-        
+        m_spriteRenderer.flipX = !isRight;
+        m_animator.SetBool("Walk", isWaking);
     }
 
-    // Update is called once per frame
-    void Update()
+    public void Jump()
     {
-        
+        if (m_spriteRenderer == null) return;
+        if (m_animator == null) return;
+        m_animator.SetTrigger("Jump");
     }
 }
