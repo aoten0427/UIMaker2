@@ -19,23 +19,23 @@ MonoBehaviour:
     m_active: 1
     m_buttonType: 3
     m_viewObject: {fileID: 6897880589173264202, guid: 9a6c76a94db05c34eb21a39c1235bf2c, type: 3}
-    m_viewPosition: {x: 243.75, y: -181.25}
+    m_viewPosition: {x: 390, y: -290}
     m_modelData: {fileID: 11400000, guid: 497c52cae1308ac47a81214f9087a66f, type: 2}
   - m_type: 2
     m_name: Right
     m_cost: 1
     m_active: 1
-    m_buttonType: 4
+    m_buttonType: 2
     m_viewObject: {fileID: 7742342520622410536, guid: d86469bbe5dad7548ac4db5e509cda9c, type: 3}
-    m_viewPosition: {x: 356.25, y: -181.25}
+    m_viewPosition: {x: 480, y: -290}
     m_modelData: {fileID: 11400000, guid: 497c52cae1308ac47a81214f9087a66f, type: 2}
   - m_type: 3
     m_name: Jump
     m_cost: 1
     m_active: 1
-    m_buttonType: 1
+    m_buttonType: 4
     m_viewObject: {fileID: 913010460664125742, guid: d21c7adebd57dda458acfa4b8c073f58, type: 3}
-    m_viewPosition: {x: 300, y: -125}
+    m_viewPosition: {x: 570, y: -290}
     m_modelData: {fileID: 0}
   - m_type: 20
     m_name: CountDown

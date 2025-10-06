@@ -517,6 +517,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c8a192e839880b443bb1cb0d8dbc49cb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  m_clearData: {fileID: 11400000, guid: c5e40e25a9df5e04896cc8d28ad70658, type: 2}
   m_clearObject: {fileID: 1334615017}
   m_failedObject: {fileID: 863854686}
 --- !u!114 &1640981397

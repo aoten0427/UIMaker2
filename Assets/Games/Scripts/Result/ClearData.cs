@@ -3,17 +3,38 @@ using UnityEngine;
 /// <summary>
 /// クリア時データ
 /// </summary>
-public static class ClearData
+[CreateAssetMenu(menuName = "Scriptable/ClearData")]
+public class ClearData:ScriptableObject
 {
-    private const string IS_CLEAR_KEY = "IsClear";
-
-    public static void SaveData(int isclear = 1)
+    //オブジェクト名
+    public static readonly string NAME = "ClearData";
+    static ClearData s_instance;
+    //インスタンス取得
+    public static ClearData Instance
     {
-        PlayerPrefs.SetInt(IS_CLEAR_KEY, isclear);
+        get
+        {
+            if (s_instance == null)
+            {
+                s_instance = Resources.Load<ClearData>(NAME);
+                if (s_instance == null)
+                {
+                    if (LogConfig.UseUIDebugLog(LogLevel.Error)) Debug.LogError("ResourcesにClearDataがありません: " + NAME);
+                }
+            }
+            return s_instance;
+        }
     }
 
-    public static int LoadData()
-    {
-        return PlayerPrefs.GetInt(IS_CLEAR_KEY);
-    }
+    //クリア状態
+    [SerializeField]bool m_isClear = true;
+    //使用コスト
+    [SerializeField] int m_useCost = 0;
+    //評価コスト
+    [SerializeField] int[] m_evaluationConst = new int[3] { 3,2,1};
+
+    //プロパティ
+    public bool IsClear { get { return m_isClear; }set { m_isClear = value; } }
+    public int UseCost {  get { return m_useCost; } set { m_useCost = value; } }
+    public int[] EvaluationCost {  get { return m_evaluationConst; } set { m_evaluationConst = value; } }
 }

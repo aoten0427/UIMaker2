@@ -3,7 +3,6 @@ using System;
 using UnityEngine;
 using R3;
 using R3.Triggers;
-using UnityEditorInternal.Profiling.Memory.Experimental;
 
 /// <summary>
 /// プレイヤー
@@ -22,11 +21,8 @@ public class Player : Character
     private Dictionary<ButtonType, Dictionary<InputType, Action<Player>>> m_buttonActions =
         new Dictionary<ButtonType, Dictionary<InputType, Action<Player>>>();
 
-    //アニメーション関連
-    Animator m_animator;
-    public Animator PlayerAnimator { get { return m_animator; } }
-    SpriteRenderer m_spriteRenderer;
-    public SpriteRenderer PlayerSpriteRender {  get { return m_spriteRenderer; } }
+    PlayerView m_playerView;
+    public PlayerView PlayerView => m_playerView;
 
     //プレイヤーの死亡確認処理
     private List<Func<bool>> m_isPlayerDead = new List<Func<bool>>();
@@ -46,8 +42,10 @@ public class Player : Character
         base.Initialize();
         //ボタン処理を初期化
         InitializeButtonAction();
-        //アニメーション初期化
-        InitializeAnimation();
+        //ビュー作成
+        m_playerView = GetComponent<PlayerView>();
+        if (m_playerView == null) Debug.LogWarning("PlayerViewがありません");
+        m_playerView.Initialize();
         //HPクリア処理生成
         m_hpchecker = PlayManager.Instance.ClearCenter.
             CreateChecker<PlayerHPChecker>(ClearChecker.ClearType.HPCheck);
@@ -59,16 +57,6 @@ public class Player : Character
         UpdateGroundState();
     }
 
-    /// <summary>
-    /// アニメーション関連初期化
-    /// </summary>
-    void InitializeAnimation()
-    {
-        m_spriteRenderer = gameObject.GetComponent<SpriteRenderer>();
-        if (m_spriteRenderer == null) Debug.LogWarning("プレイヤーにSpiteRenderがありません");
-        m_animator = GetComponent<Animator>();
-        if (m_animator == null) Debug.LogWarning("プレイヤーにアニメーターがありません");
-    }
 
     /// <summary>
     /// ボタンのアクションの初期化

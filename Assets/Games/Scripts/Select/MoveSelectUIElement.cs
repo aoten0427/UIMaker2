@@ -2,7 +2,6 @@ using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UIElements;
-using static UnityEditor.FilePathAttribute;
 
 /// <summary>
 /// キャンバス移動時のUI
@@ -82,7 +81,7 @@ public class MoveSelectUIElement : MonoBehaviour,IPointerDownHandler, IPointerUp
         m_IsDragging=false;
         //ドラッグ終了時のイベント呼び出し
         OnDragEndEvent?.Invoke(this);
-        ////どこにも設置されていないなら削除する
+        //どこにも設置されていないなら削除する
         if (m_location == null)
         {
             Destroy(gameObject);

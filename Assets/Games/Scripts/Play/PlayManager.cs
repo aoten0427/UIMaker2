@@ -10,10 +10,11 @@ public class PlayManager : MonoBehaviour
 
     #region 変数
     //プレイヤー
-    [SerializeField]
-    Player m_player;
-    [SerializeField]
-    Canvas m_canvas;
+    [SerializeField]Player m_player;
+    //キャンバス
+    [SerializeField]Canvas m_canvas;
+    //クリアデータ
+    [SerializeField]ClearData m_clearData;
     //UIセンター
     UICenter m_uiCenter;
     
@@ -36,6 +37,7 @@ public class PlayManager : MonoBehaviour
 
         if (m_player == null && LogConfig.UseLogLevel(LogLevel.Warn)) Debug.LogWarning("プレイヤーがいません");
         if (m_canvas == null && LogConfig.UseLogLevel(LogLevel.Warn)) Debug.LogWarning("キャンバスがありません");
+        if(m_clearData == null)m_clearData = ClearData.Instance;
 
         //UIセンターを生成
         GameObject uICenterObject = m_canvas.gameObject;
@@ -55,7 +57,7 @@ public class PlayManager : MonoBehaviour
     private void Initialize()
     {
         m_player.Initialize();
-        m_clearCenter.Initialize();
+        m_clearCenter.Initialize(m_clearData);
         m_uiCenter.Initialize(m_player, m_canvas);
     }
     #endregion

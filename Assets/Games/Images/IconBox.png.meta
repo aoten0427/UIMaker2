@@ -5,6 +5,9 @@ TextureImporter:
   - first:
       213: -8302792661774641081
     second: IconBox_0
+  - first:
+      213: -1685796145536684503
+    second: IconBox_1
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -51,7 +54,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 10
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -72,10 +75,10 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 2048
+    maxTextureSize: 256
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -105,8 +108,8 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 64
-        height: 64
+        width: 100
+        height: 100
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -125,20 +128,20 @@ TextureImporter:
       name: IconBox_1
       rect:
         serializedVersion: 2
-        x: 64
+        x: 100
         y: 0
-        width: 64
-        height: 64
+        width: 100
+        height: 100
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: 6fbe01751a8b4e64895d5e10a48f066a
-      internalID: 1922688005
+      spriteID: 92e209d5659da98e0800000000000000
+      internalID: -1685796145536684503
       vertices: []
       indices: 
       edges: []
@@ -147,7 +150,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 65059ad87538533469ee65f501876ee8
+    spriteID: ab0b62442a1923744bb5dc66a934f202
     internalID: 0
     vertices: []
     indices: 
@@ -158,7 +161,7 @@ TextureImporter:
       entries: []
     nameFileIdTable:
       IconBox_0: -8302792661774641081
-      IconBox_1: 1922688005
+      IconBox_1: -1685796145536684503
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

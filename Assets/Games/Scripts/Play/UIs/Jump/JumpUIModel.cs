@@ -12,8 +12,6 @@ public class JumpUIModel : UIModel
     ReactiveProperty<bool> m_isPush = new ReactiveProperty<bool>(false);
     public Observable<bool> Pushed => m_isPush;//ŠO•”—p
 
-    
-
     public override void ButtonPressAction(Player player)
     {
         if (player.m_isGrounded || player.m_jumpCount < player.m_maxJumpCount)
@@ -30,10 +28,6 @@ public class JumpUIModel : UIModel
 
     private void AnimatorSet(Player player)
     {
-        SpriteRenderer spriteRenderer = player.GetComponent<SpriteRenderer>();
-        Animator animator = player.PlayerAnimator;
-        if (spriteRenderer == null) return;
-        if (animator == null) return;
-        animator.SetTrigger("Jump");
+        player.PlayerView.Jump();
     }
 }

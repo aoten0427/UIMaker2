@@ -6,23 +6,24 @@ using UnityEngine.SceneManagement;
 /// </summary>
 public class ResultManager : MonoBehaviour
 {
+    [SerializeField] ClearData m_clearData;
     [SerializeField] GameObject m_clearObject;
     [SerializeField] GameObject m_failedObject;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-
-        int isclear = ClearData.LoadData();
-        if(isclear == 0 )
-        {
-            m_clearObject.SetActive(false);
-            m_failedObject.SetActive(true);
-        }
-        else
+        if(m_clearData == null)m_clearData = ClearData.Instance;
+        
+        if (m_clearData.IsClear)
         {
             m_clearObject.SetActive(true);
             m_failedObject.SetActive(false);
+        }
+        else
+        {
+            m_clearObject.SetActive(false);
+            m_failedObject.SetActive(true);
         }
     }
 

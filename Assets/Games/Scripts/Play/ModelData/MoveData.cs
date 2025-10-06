@@ -11,5 +11,5 @@ public class MoveData : UIModeldata
     public float m_maxSpeed = 8.0f;//最大速度
     public float m_acceleration = 60.0f;//初期化速度
     public float m_airSpeed = 0.5f;//空中移動割合
-    public float m_deceleration = 30.0f;//減速速度
+    [Range(0f, 1f)]public float m_deceleration = 1.0f;//減速速度
 }
