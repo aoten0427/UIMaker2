@@ -8,7 +8,7 @@ using UnityEngine;
 public class CoundDownChecker : ClearChecker
 {
     //HPバー
-    List<IHPbar> m_hpbars = new List<IHPbar>();
+    List<IHPgage> m_hpbars = new List<IHPgage>();
 
     /// <summary>
     /// コンストラクタ
@@ -24,7 +24,7 @@ public class CoundDownChecker : ClearChecker
     /// hpbar登録
     /// </summary>
     /// <param name="hpbar"></param>
-    public void Registration(IHPbar hpbar)
+    public void Registration(IHPgage hpbar)
     {
         m_hpbars.Add(hpbar);
     }
@@ -42,8 +42,8 @@ public class CoundDownChecker : ClearChecker
             return;
         }
         //プレイヤー取得
-        IHPbar player = null;
-        foreach(IHPbar hPbar in m_hpbars)
+        IHPgage player = null;
+        foreach(IHPgage hPbar in m_hpbars)
         {
             if(hPbar.GetUser()==GameConfig.User.Player)player = hPbar;
         }
@@ -55,7 +55,7 @@ public class CoundDownChecker : ClearChecker
 
         //敵がいた場合敵とのHPをみて勝敗を決める
         bool result = false;
-        foreach (IHPbar hPbar in m_hpbars)
+        foreach (IHPgage hPbar in m_hpbars)
         {
             if (hPbar.GetUser() == GameConfig.User.Enemy)
             {
@@ -71,9 +71,9 @@ public class CoundDownChecker : ClearChecker
     /// </summary>
     /// <param name="playerhp"></param>
     /// <returns></returns>
-    private bool HPJudge(IHPbar playerhp)
+    private bool HPJudge(IHPgage playerhp)
     {
-        foreach(IHPbar hpbar in m_hpbars)
+        foreach(IHPgage hpbar in m_hpbars)
         {
             if (playerhp == hpbar) continue;//プレイヤーならパス
             if (hpbar.GetUser() != GameConfig.User.Enemy) continue;//敵ではないならパス

@@ -6,6 +6,8 @@ using UnityEngine;
 /// </summary>
 public class DamageBox : MonoBehaviour
 {
+
+
     //攻撃者
     Character m_attacker;
 
@@ -72,3 +74,10 @@ public class DamageBox : MonoBehaviour
         }
     }
 }
+
+//飛び道具用インターフェース
+public interface IProjectileAttack
+{ 
+    public Vector2 Direction {  get; set; }
+}
+

@@ -16,7 +16,7 @@ MonoBehaviour:
   - m_type: 1
     m_name: Left
     m_cost: 1
-    m_active: 1
+    m_active: 0
     m_buttonType: 3
     m_viewObject: {fileID: 6897880589173264202, guid: 9a6c76a94db05c34eb21a39c1235bf2c, type: 3}
     m_viewPosition: {x: 390, y: -290}
@@ -32,12 +32,12 @@ MonoBehaviour:
   - m_type: 3
     m_name: Jump
     m_cost: 1
-    m_active: 1
+    m_active: 0
     m_buttonType: 4
     m_viewObject: {fileID: 913010460664125742, guid: d21c7adebd57dda458acfa4b8c073f58, type: 3}
     m_viewPosition: {x: 570, y: -290}
     m_modelData: {fileID: 0}
-  - m_type: 20
+  - m_type: 21
     m_name: CountDown
     m_cost: 1
     m_active: 0
@@ -45,7 +45,7 @@ MonoBehaviour:
     m_viewObject: {fileID: 7043025902953628427, guid: 68a722ba2e7dfe1418629904aa5c366b, type: 3}
     m_viewPosition: {x: 0, y: 160}
     m_modelData: {fileID: 11400000, guid: e39fcf8bb2e440f4ebfa1cfc3774212e, type: 2}
-  - m_type: 14
+  - m_type: 15
     m_name: HP
     m_cost: 1
     m_active: 0
@@ -61,3 +61,27 @@ MonoBehaviour:
     m_viewObject: {fileID: 4554221082216550463, guid: 7996bf484ff11f3409918cc437baf61b, type: 3}
     m_viewPosition: {x: -300, y: -181.25}
     m_modelData: {fileID: 11400000, guid: cab71684f071f654db5eed20ded4c3ac, type: 2}
+  - m_type: 17
+    m_name: Stamina
+    m_cost: 1
+    m_active: 0
+    m_buttonType: 0
+    m_viewObject: {fileID: 8073715231574969673, guid: ad9bd95df48553e4eb76ff3413b98d67, type: 3}
+    m_viewPosition: {x: -300, y: -181.25}
+    m_modelData: {fileID: 0}
+  - m_type: 14
+    m_name: Shield
+    m_cost: 1
+    m_active: 1
+    m_buttonType: 7
+    m_viewObject: {fileID: 4554221082216550463, guid: 7587abc6a332b5742bdee47d91a242c3, type: 3}
+    m_viewPosition: {x: -390, y: -300}
+    m_modelData: {fileID: 11400000, guid: bf32cfd0cdb44394ca01b453d3246de8, type: 2}
+  - m_type: 28
+    m_name: HeartHP
+    m_cost: 1
+    m_active: 1
+    m_buttonType: 0
+    m_viewObject: {fileID: 8073715231574969673, guid: 310937e534c67164982bc43345a05cca, type: 3}
+    m_viewPosition: {x: -390, y: -300}
+    m_modelData: {fileID: 0}

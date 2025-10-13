@@ -4,7 +4,7 @@ using R3;
 /// <summary>
 /// HPÉQÅ[ÉWUI
 /// </summary>
-public class HPGageUI : PlayUIElement
+public class HPGageUI : PlayUIElement,IPlayerCondition
 {
     HPGageUIModel m_model;
     HPGageUIView m_view;
@@ -16,7 +16,7 @@ public class HPGageUI : PlayUIElement
         m_view = GetView<HPGageUIView>();
 
         m_model.HPPercent.DistinctUntilChanged().
-            Subscribe(persent => m_view.HPUpdate(persent)).
+            Subscribe(persent => m_view.Damage(persent)).
             AddTo(this);
     }
 
@@ -26,12 +26,22 @@ public class HPGageUI : PlayUIElement
     /// <param name="player"></param>
     public override void InitializePlayerData(Player player)
     {
-        player.IsPlayerDead.Add(m_model.IsDead);
-        player.PlayerDamage += m_model.Damage;
+        player.RegisterCondition(this);
+        player.OnPlayerDamage += m_model.Damage;
     }
 
     public override UIModel MakeModel()
     {
         return new HPGageUIModel();
+    }
+
+    public bool IsDie()
+    {
+        return m_model.IsDead();
+    }
+
+    public bool IsInvincible()
+    {
+        return false;
     }
 }

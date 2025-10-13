@@ -14,6 +14,21 @@ public class ButtonUIView : UIView
         m_rectTransform.anchoredPosition = MainPosition;
     }
 
+    private void Update()
+    {
+        //テスト用
+        if (Input.GetKeyDown(KeyCode.Space))
+        {
+            Push(true);
+        }
+        else
+        {
+            Push(false);
+        }
+
+        
+    }
+
     /// <summary>
     /// 押された際の処理
     /// </summary>

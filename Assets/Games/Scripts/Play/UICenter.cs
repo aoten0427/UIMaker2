@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
 
@@ -35,8 +36,11 @@ public class UICenter : MonoBehaviour
     {
         //データベース取得
         UIDataList datas = UIDataList.Instance;
+        //生成UI
+        List<PlayUIElement> createdUIs = new List<PlayUIElement>();
 
-        foreach(UIData data in datas.m_list)
+
+        foreach (UIData data in datas.m_list)
         {
             //非アクティブの場合パス
             if (!data.Active) continue;
@@ -53,6 +57,22 @@ public class UICenter : MonoBehaviour
 
             //各UIデータにプレイヤーをセット
             playUIElement.InitializePlayerData(m_player);
+
+            createdUIs.Add(playUIElement);
+        }
+
+        SetupUISynergies(createdUIs);
+    }
+
+    /// <summary>
+    /// UI間の連携を設定
+    /// </summary>
+    void SetupUISynergies(List<PlayUIElement> allUIs)
+    {
+        // 各UIに全UIリストを渡して、必要なものを探させる
+        foreach (var ui in allUIs)
+        {
+            ui.SetupSynergies(allUIs);
         }
     }
 
@@ -101,6 +121,9 @@ public class UICenter : MonoBehaviour
                 break;
             case UIType.Charge:
                 break;
+            case UIType.Shield:
+                newObj.AddComponent<ShieldUI>();
+                break;
             // プレイヤーステータス
             case UIType.HP:
                 newObj.AddComponent<HPGageUI>();
@@ -108,6 +131,7 @@ public class UICenter : MonoBehaviour
             case UIType.MP:
                 break;
             case UIType.Stamina:
+                newObj.AddComponent<StaminaUI>();
                 break;
             case UIType.StatusEffect:
                 break;
@@ -131,6 +155,9 @@ public class UICenter : MonoBehaviour
             case UIType.StageName:
                 break;
             case UIType.Save:
+                break;
+            case UIType.HeartHP:
+                newObj.AddComponent<HeartHPUI>();
                 break;
             default:
                 break;

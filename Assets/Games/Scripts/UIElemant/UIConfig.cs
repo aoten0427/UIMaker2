@@ -17,6 +17,7 @@ public enum UIType
     Throw,
     Parry,
     Charge,
+    Shield,
     // プレイヤーステータス
     HP,
     MP,
@@ -32,7 +33,10 @@ public enum UIType
     // メタ
     Settings,
     StageName,
-    Save
+    Save,
+
+    //追加
+    HeartHP
 }
 
 public enum ButtonType

@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-public class TestBossEnemy : Enemy,IHPbar
+public class TestBossEnemy : Enemy,IHPgage
 {
     [SerializeField] Image m_hpGage;
     private const int MAX_HP = 100;

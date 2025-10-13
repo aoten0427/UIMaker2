@@ -3,6 +3,7 @@ using System;
 using UnityEngine;
 using R3;
 using R3.Triggers;
+using System.Linq;
 
 /// <summary>
 /// プレイヤー
@@ -24,11 +25,13 @@ public class Player : Character
     PlayerView m_playerView;
     public PlayerView PlayerView => m_playerView;
 
-    //プレイヤーの死亡確認処理
-    private List<Func<bool>> m_isPlayerDead = new List<Func<bool>>();
-    public List<Func<bool>> IsPlayerDead => m_isPlayerDead;
+    #region プレイヤーに対する各アクション
     //プレイヤーがダメージを受けた処理
-    public event Action<DamageBox> PlayerDamage;
+    public event Action<DamageBox> OnPlayerDamage;
+    //プレイヤーの状態
+    private List<IPlayerCondition> m_conditions = new List<IPlayerCondition>();
+    public void RegisterCondition(IPlayerCondition condition){ m_conditions.Add(condition);}
+    #endregion
 
     //HPチェッカー
     PlayerHPChecker m_hpchecker;
@@ -143,29 +146,19 @@ public class Player : Character
     /// <param name="damagebox"></param>
     public override void Damage(DamageBox damagebox)
     {
-        Debug.Log("Playerがダメージを受けました");
+        //無敵中ならパス
+        if (m_isInvincible || m_conditions.Any(c => c.IsInvincible()))return;
         //ダメージアクション
-        PlayerDamage?. Invoke(damagebox);
-        //死亡チェック要素がない場合志望
-        if(m_isPlayerDead.Count == 0)
+        OnPlayerDamage?. Invoke(damagebox);
+        if (m_conditions.All(c => c.IsDie()))
         {
             Dead();
         }
         else
         {
-            bool survival = false;
-            //全ての要素で死亡が確認されたら死亡
-            foreach (var func in m_isPlayerDead)
-            {
-                if(func())survival = true;
-            }
-            if (!survival)
-            {
-                Dead();
-            }
-
+            StartCoroutine(InvincibleCoroutine());
         }
-        
+
     }
 
     /// <summary>
@@ -182,11 +175,21 @@ public class Player : Character
     /// </summary>
     /// <param name="itemname"></param>
     /// <returns></returns>
-    public GameObject MakeItem(GameObject hasitem)
+    public GameObject CreateItem(GameObject hasitem)
     {
         
         GameObject item = Instantiate(hasitem);
         item.transform.SetParent(transform);
         return item;
+    }
+
+    protected override void BeginInvincible()
+    {
+        m_playerView.BeginInvincible();
+    }
+
+    protected override void EndInvincible()
+    {
+        m_playerView?.EndInvincible();
     }
 }

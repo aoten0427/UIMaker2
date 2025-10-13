@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Data.Common;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -11,9 +12,9 @@ public class Character : MonoBehaviour
     public Vector2 m_direction { get; set; }
 
     // 状態関連
-    public bool m_isDead { get; set; }//死亡
-    public bool m_isInvincible { get; set; }//無敵
-    public float m_invincibleTimer { get; set; }//無敵時間
+    public bool m_isDead { get; set; } = false;//死亡
+    public bool m_isInvincible { get; set; } = false;//無敵
+    public float m_invincibleTimer { get; set; } = 2.0f;//無敵時間
 
     //移動関連
     public bool m_isMove { get; set; }//移動可能か
@@ -45,6 +46,11 @@ public class Character : MonoBehaviour
 
         m_groundLayerMask = 1 << LayerMask.NameToLayer("Ground");
         m_maxJumpCount = 1;
+    }
+
+    protected void UpdateInvincible()
+    {
+
     }
 
     /// <summary>
@@ -92,19 +98,41 @@ public class Character : MonoBehaviour
     /// <summary>
     /// 離地時の処理
     /// </summary>
-    protected virtual void OnLeftGround()
-    {
-
-    }
+    protected virtual void OnLeftGround() { }
 
     /// <summary>
     /// ダメージ処理
     /// </summary>
     /// <param name="damagebox"></param>
-    public virtual void Damage(DamageBox damagebox)
-    {
+    public virtual void Damage(DamageBox damagebox) { }
 
+    /// <summary>
+    /// 無敵処理
+    /// </summary>
+    /// <returns></returns>
+    protected IEnumerator InvincibleCoroutine()
+    {
+        m_isInvincible = true;
+        BeginInvincible();
+        float timer = 0f;
+        while(timer < m_invincibleTimer)
+        {
+            timer += Time.deltaTime;
+            yield return null;
+        }
+        EndInvincible();
+        m_isInvincible = false;
     }
+
+    /// <summary>
+    /// 無敵開始
+    /// </summary>
+    protected virtual void BeginInvincible() { }
+
+    /// <summary>
+    /// 無敵終了
+    /// </summary>
+    protected virtual void EndInvincible() { }
 
     // デバッグ用のGizmo
     void OnDrawGizmosSelected()

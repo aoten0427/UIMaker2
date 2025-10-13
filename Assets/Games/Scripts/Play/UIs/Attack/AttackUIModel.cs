@@ -40,7 +40,7 @@ public class AttackUIModel : UIModel
     void Attack(Player player)
     {
         //攻撃オブジェクトを生成
-        GameObject normalAttackObject = player.MakeItem(m_data.attackObject);
+        GameObject normalAttackObject = player.CreateItem(m_data.attackObject);
         if (normalAttackObject == null) return;
         NormalAttack normalAttack = normalAttackObject.GetComponent<NormalAttack>();
         if (normalAttack == null) return;
