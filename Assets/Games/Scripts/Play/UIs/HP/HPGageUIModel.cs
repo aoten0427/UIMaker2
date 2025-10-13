@@ -4,7 +4,7 @@ using R3;
 /// <summary>
 /// HPÉQÅ[ÉWÉÇÉfÉã
 /// </summary>
-public class HPGageUIModel : UIModel,IHPbar
+public class HPGageUIModel : UIModel,IHPgage
 {
     private int m_maxHP = 100;
     private float m_currentHP;
@@ -51,7 +51,7 @@ public class HPGageUIModel : UIModel,IHPbar
     /// <returns></returns>
     public bool IsDead()
     {
-        return m_currentHP > 0;
+        return m_currentHP < 0;
     }
 
     /// <summary>

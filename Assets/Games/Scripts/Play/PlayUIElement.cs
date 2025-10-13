@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Unity.XR.OpenVR;
 using UnityEngine;
 
@@ -92,6 +93,12 @@ public abstract class PlayUIElement : UIElement
         }
         return view;
     }
+
+    /// <summary>
+    /// 連携UI設定
+    /// </summary>
+    /// <param name="allUIs"></param>
+    public virtual void SetupSynergies(List<PlayUIElement> allUIs) { }
 
     /// <summary>
     /// 更新処理　modelを更新

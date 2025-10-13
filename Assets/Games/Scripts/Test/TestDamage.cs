@@ -1,10 +1,12 @@
 using UnityEngine;
 
-public class TestDamage : DamageBox
+public class TestDamage : DamageBox,IProjectileAttack
 {
     Vector2 m_direction;
     [SerializeField] float m_speed = 60;
-    
+
+    Vector2 IProjectileAttack.Direction { get => m_direction; set => m_direction = value; }
+
     public void SetDirection(Vector2 direction)
     {
         m_direction = direction;

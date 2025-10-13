@@ -1,6 +1,5 @@
 using R3;
 using UnityEngine;
-using static RightMoveUIModel;
 
 /// <summary>
 /// 左移動モデル

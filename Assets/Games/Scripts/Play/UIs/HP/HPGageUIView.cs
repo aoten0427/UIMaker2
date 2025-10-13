@@ -19,13 +19,28 @@ public class HPGageUIView : UIView
         m_rectTransform.anchoredPosition = MainPosition;
     }
 
+    private void Update()
+    {
+        //テスト用
+        if(Input.GetKeyDown(KeyCode.Space))
+        {
+            Damage(0.1f);
+        }
+
+    }
+
     /// <summary>
     /// 割合を変更
     /// </summary>
     /// <param name="persent"></param>
-    public void HPUpdate(float persent)
+    public void Damage(float persent)
     {
         if(persent < 0) persent = 0;
         m_hpgage.fillAmount = persent;
+    }
+
+    public void Recovery(float persent)
+    {
+
     }
 }
