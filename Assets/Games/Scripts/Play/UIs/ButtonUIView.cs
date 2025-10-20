@@ -1,8 +1,12 @@
 using UnityEngine;
+using UnityEngine.UI;
+using UnityEngine.InputSystem;
 
 public class ButtonUIView : UIView
 {
     RectTransform m_rectTransform;
+
+    public Image targetImage;
 
     /// <summary>
     /// 初期化
@@ -17,7 +21,7 @@ public class ButtonUIView : UIView
     private void Update()
     {
         //テスト用
-        if (Input.GetKeyDown(KeyCode.Space))
+        if (Keyboard.current.aKey.isPressed)
         {
             Push(true);
         }
@@ -35,6 +39,13 @@ public class ButtonUIView : UIView
     /// <param name="ispush">押されているかどうか</param>
     public void Push(bool ispush)
     {
-
+        if(ispush == true)
+        {
+            targetImage.color = new Color(0.5f, 0.5f, 0.5f);
+        }
+        else if(ispush == false)
+        {
+            targetImage.color = new Color(1.0f, 1.0f, 1.0f);
+        }
     }
 }
