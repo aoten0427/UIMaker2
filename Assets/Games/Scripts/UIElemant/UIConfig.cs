@@ -36,7 +36,8 @@ public enum UIType
     Save,
 
     //’Ç‰Á
-    HeartHP
+    HeartHP,
+    Bomb
 }
 
 public enum ButtonType

@@ -1,4 +1,5 @@
 using R3;
+using System.Collections;
 using UnityEngine;
 
 /// <summary>
@@ -22,9 +23,17 @@ public class JumpUIModel : UIModel
         }
         //’Ê’m
         m_isPush.Value = true;
+        player.StartCoroutine(PushOff());
 
         AnimatorSet(player);
     }
+
+    IEnumerator PushOff()
+    {
+        yield return new WaitForSeconds(0.5f);
+        m_isPush.Value = false;
+    }
+
 
     private void AnimatorSet(Player player)
     {

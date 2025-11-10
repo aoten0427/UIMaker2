@@ -3,6 +3,13 @@ using System.Data.Common;
 using Unity.VisualScripting;
 using UnityEngine;
 
+public enum CharacterType
+{ 
+    Player,
+    Enemy
+}
+
+
 /// <summary>
 /// キャラクター基礎
 /// </summary>
@@ -34,6 +41,7 @@ public class Character : MonoBehaviour
     public int m_jumpCount { get; set; }
     public int m_maxJumpCount { get; set; }
 
+    virtual public CharacterType GetCharacterType() { return CharacterType.Enemy; }
 
     /// <summary>
     /// 初期化

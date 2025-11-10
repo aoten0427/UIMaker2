@@ -14,7 +14,12 @@ public class TitleManager : MonoBehaviour
     {
         if(Input.GetKeyDown(KeyCode.Space))
         {
-            SceneManager.LoadScene("Select");
+            GridFadeController.Instance.FadeOutAndLoadScene("Select");
         }
+    }
+
+    public void ChangeScene()
+    {
+        SceneManager.LoadScene("Select");
     }
 }

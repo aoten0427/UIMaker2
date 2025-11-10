@@ -176,7 +176,7 @@ RectTransform:
   m_GameObject: {fileID: 8073715231574969673}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 2, y: 2, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5817684964008446675}
@@ -200,4 +200,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8c255c6a17f3cb54095e92e0e4d9c42f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  m_decreasAmount: 0
   m_staminaGage: {fileID: 8621617082185760564}

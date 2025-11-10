@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   shieldObject: {fileID: 3944296602019424200, guid: 94d70957ea80bca47951a23bbdcd8900, type: 3}
   shieldOffset: {x: 0, y: 0}
-  deploymentTime: 2
-  interval: 1
+  deploymentTime: 1
+  interval: 10

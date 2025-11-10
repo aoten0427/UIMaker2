@@ -11,7 +11,8 @@ public abstract class ClearChecker
     { 
         GoalCheck,
         HPCheck,
-        CountDownCheck
+        CountDownCheck,
+        TargetCheck
     }
 
     //クリアセンター

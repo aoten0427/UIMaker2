@@ -26,6 +26,10 @@ public class ClearData:ScriptableObject
         }
     }
 
+    //現在のシーン名
+    [SerializeField] private string m_selectScene;
+    //ステージ番号
+    [SerializeField] private int m_stageNumber = 0;
     //クリア状態
     [SerializeField]bool m_isClear = true;
     //使用コスト
@@ -34,6 +38,8 @@ public class ClearData:ScriptableObject
     [SerializeField] int[] m_evaluationConst = new int[3] { 3,2,1};
 
     //プロパティ
+    public string SelectScene { get { return m_selectScene;} set { m_selectScene = value; } }
+    public int StageNumber { get { return m_stageNumber; } set { m_stageNumber = value; } }
     public bool IsClear { get { return m_isClear; }set { m_isClear = value; } }
     public int UseCost {  get { return m_useCost; } set { m_useCost = value; } }
     public int[] EvaluationCost {  get { return m_evaluationConst; } set { m_evaluationConst = value; } }

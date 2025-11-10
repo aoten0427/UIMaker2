@@ -33,6 +33,11 @@ public class Player : Character
     public void RegisterCondition(IPlayerCondition condition){ m_conditions.Add(condition);}
     #endregion
 
+    public override CharacterType GetCharacterType()
+    {
+        return CharacterType.Player;
+    }
+
     //HPチェッカー
     PlayerHPChecker m_hpchecker;
 
