@@ -1,13 +1,22 @@
+using R3;
 using System.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
 
 public class ShieldUIModel : UIModel
 {
+    private bool m_isInterval;
     private bool m_isDeployment;//シールドを展開中か
     private float m_timer;//計測用タイマー
     ShieldData m_data;//データ
     Shield m_shield;//シールド本体
+
+    //ビューにインターバル時間を伝える
+    public float Interval { get { return m_data.interval; } }
+
+    //押したのをViewに伝えるための変数
+    ReactiveProperty<bool> m_isPush = new ReactiveProperty<bool>(false);
+    public Observable<bool> Pushed => m_isPush;//外部用
 
     public bool IsDeployment => m_isDeployment;
 
@@ -25,10 +34,12 @@ public class ShieldUIModel : UIModel
     /// <param name="player"></param>
     public override void ButtonPressAction(Player player)
     {
-        if (m_isDeployment) return;
+        if (m_isDeployment||m_isInterval) return;
+        m_isInterval = true;
         m_isDeployment = true;
         m_timer = 0;
         CreateShield(player);
+        m_isPush.Value = true;
     }
 
     /// <summary>
@@ -55,12 +66,17 @@ public class ShieldUIModel : UIModel
     /// </summary>
     public override void Update()
     {
-        if(!m_isDeployment) return;
+        if(!m_isDeployment&&!m_isInterval) return;
         m_timer += Time.deltaTime;
         if(m_timer > m_data.deploymentTime)
         {
             m_isDeployment=false;
-            Debug.Log("シールド展開終了");
+        }
+
+        if(m_timer > m_data.interval)
+        {
+            m_isInterval =false;
+            m_timer = 0;
         }
     }
 

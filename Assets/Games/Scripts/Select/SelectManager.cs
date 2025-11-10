@@ -1,3 +1,5 @@
+using System;
+using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -18,7 +20,12 @@ public class SelectManager : MonoBehaviour
     //選択ステージ番号
     [SerializeField]int m_selectNumber;
     //ステージプレハブ設置場所
-    readonly Vector2 STAGE_POSITION = new Vector2(40, 0);
+    readonly Vector2 STAGE_POSITION = new Vector2(120, 0);
+
+    //ステージ変更時イベント
+    public event Action<StageData> OnStageChange;
+    //コスト変更時イベント
+    public event Action<int> OnCostChange;
 
 
     private void Awake()
@@ -29,10 +36,24 @@ public class SelectManager : MonoBehaviour
             obj.SetActive(false);
         }
 
+        m_selectNumber = ClearData.Instance.StageNumber;
+
         m_maxStage = m_stages.Count;
         if (m_maxStage == 0 && LogConfig.UseLogLevel(LogLevel.Warn)) Debug.LogWarning("1つ以上のステージを設定してください");
         if(m_selectNumber >= m_maxStage)m_selectNumber = 0;
-        if (m_maxStage > 0) SelectStage(m_selectNumber);
+        if (m_maxStage >= 0) SelectStage(m_selectNumber);
+        StartCoroutine(DelayInitialize());
+    }
+
+    /// <summary>
+    /// 最初のイベント登録のための遅延
+    /// </summary>
+    /// <returns></returns>
+    IEnumerator DelayInitialize()
+    {
+        yield return null;
+        SelectStage(m_selectNumber);
+
     }
 
     // Update is called once per frame
@@ -46,18 +67,15 @@ public class SelectManager : MonoBehaviour
     /// </summary>
     void PickStage()
     {
-        if (Input.GetKeyDown(KeyCode.UpArrow))
-        {
-            SelectStage(m_selectNumber - 1);
-        }
-        if (Input.GetKeyDown(KeyCode.DownArrow))
-        {
-            SelectStage(m_selectNumber + 1);
-        }
         if(Input.GetKeyDown(KeyCode.Space))
         {
             LoadPlay();
         }
+    }
+
+    public void StageChange(int changevalue)
+    {
+        SelectStage(m_selectNumber + changevalue);
     }
 
     /// <summary>
@@ -77,6 +95,10 @@ public class SelectManager : MonoBehaviour
         m_selectStage.GetComponent<RectTransform>().anchoredPosition = STAGE_POSITION;
         //ステージ番号更新
         m_selectNumber = n;
+        //変更通知
+        OnStageChange?.Invoke(m_selectStage);
+        //コスト更新
+        OnCostChange?.Invoke(m_selectStage.GetCurrentCost());
     }
 
     public void LoadTitle()
@@ -88,5 +110,12 @@ public class SelectManager : MonoBehaviour
     {
         m_selectStage.BeginPlay();
         SceneManager.LoadScene(m_selectStage.SceneName);
+    }
+
+    public void CalculationCost()
+    {
+        int cost = 0;
+        if(m_selectStage != null)cost = m_selectStage.GetCurrentCost();
+        OnCostChange?.Invoke(cost);
     }
 }

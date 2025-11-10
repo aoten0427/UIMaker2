@@ -15,5 +15,5 @@ MonoBehaviour:
   m_speed: 6
   m_maxSpeed: 10
   m_acceleration: 60
-  m_airSpeed: 0.3
+  m_airSpeed: 0.05
   m_deceleration: 0.4

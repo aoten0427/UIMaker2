@@ -6,6 +6,7 @@ public class IntervalButtonUIView : UIView
     RectTransform m_rectTransform;
 
     [SerializeField] private float m_intervalTime = 1.0f;           // インターバル[s]
+    public float IntervalTime { get { return m_intervalTime; } set {  m_intervalTime = value; } }
 
     [SerializeField] private GameObject m_count;                    // カウント
     [SerializeField] private Image m_tenDigit;                      // 十桁
@@ -41,11 +42,11 @@ public class IntervalButtonUIView : UIView
             Push(false);
         }
 
-        //テスト用
-        if (Input.GetKeyDown(KeyCode.Space))
-        {
-            Push(true);
-        }
+        ////テスト用
+        //if (Input.GetKeyDown(KeyCode.Space))
+        //{
+        //    Push(true);
+        //}
 
         // スプライトの切り替え
         int tendigit = (int)((m_displayTime)) % 10;
@@ -60,7 +61,7 @@ public class IntervalButtonUIView : UIView
         if(ispush)
         {
             // インターバルが残り0秒でないなら何も実行しない
-            if (m_displayTime != 0f)
+            if (m_displayTime > 0f)
             {
                 return;
             }

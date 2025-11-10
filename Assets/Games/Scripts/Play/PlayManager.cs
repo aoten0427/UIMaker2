@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 /// <summary>
 /// プレイシーン管理
@@ -107,7 +108,20 @@ public class PlayManager : MonoBehaviour
     private void OnDestroy()
     {
         s_instance = null;
-    } 
+    }
     #endregion
 
+    private void Update()
+    {
+        if(Input.GetKeyDown(KeyCode.Escape))
+        {
+            SceneManager.LoadScene("Select");
+        }
+        if(Input.GetKeyDown(KeyCode.R))
+        {
+            
+            string currentSceneName = SceneManager.GetActiveScene().name;
+            SceneManager.LoadScene(currentSceneName);
+        }
+    }
 }

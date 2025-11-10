@@ -20,15 +20,15 @@ public class ButtonUIView : UIView
 
     private void Update()
     {
-        //テスト用
-        if (Keyboard.current.aKey.isPressed)
-        {
-            Push(true);
-        }
-        else
-        {
-            Push(false);
-        }
+        ////テスト用
+        //if (Keyboard.current.aKey.isPressed)
+        //{
+        //    Push(true);
+        //}
+        //else
+        //{
+        //    Push(false);
+        //}
 
         
     }

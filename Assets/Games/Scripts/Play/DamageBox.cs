@@ -36,6 +36,7 @@ public class DamageBox : MonoBehaviour
     public virtual void Initialize()
     {
         m_targetLayers += 1 << LayerMask.NameToLayer("Character");
+        m_targetLayers += 1 << LayerMask.NameToLayer("Ground");
     }
 
     /// <summary>
@@ -65,13 +66,21 @@ public class DamageBox : MonoBehaviour
         //hitColliderに追加
         m_hitColliders.Add(collision);
 
+
+        
+
         // 相手がキャラクターならダメージを与える
         Character targetCharacter = collision.GetComponent<Character>();
         if (targetCharacter != null && targetCharacter != m_attacker)
         {
             targetCharacter.Damage(this);
-            if(m_destroyOnHit)Destroy(gameObject);
+            if (m_destroyOnHit) Destroy(gameObject);
         }
+        else if(collision.gameObject.layer == LayerMask.NameToLayer("Ground"))
+        {
+            if (m_destroyOnHit) Destroy(gameObject);
+        }
+        
     }
 }
 

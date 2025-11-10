@@ -16,50 +16,50 @@ MonoBehaviour:
   - m_type: 1
     m_name: Left
     m_cost: 1
-    m_active: 0
+    m_active: 1
     m_buttonType: 3
     m_viewObject: {fileID: 6897880589173264202, guid: 9a6c76a94db05c34eb21a39c1235bf2c, type: 3}
-    m_viewPosition: {x: 390, y: -290}
+    m_viewPosition: {x: 390, y: -300}
     m_modelData: {fileID: 11400000, guid: 497c52cae1308ac47a81214f9087a66f, type: 2}
   - m_type: 2
     m_name: Right
     m_cost: 1
-    m_active: 1
-    m_buttonType: 2
+    m_active: 0
+    m_buttonType: 4
     m_viewObject: {fileID: 7742342520622410536, guid: d86469bbe5dad7548ac4db5e509cda9c, type: 3}
-    m_viewPosition: {x: 480, y: -290}
+    m_viewPosition: {x: 570, y: -300}
     m_modelData: {fileID: 11400000, guid: 497c52cae1308ac47a81214f9087a66f, type: 2}
   - m_type: 3
     m_name: Jump
     m_cost: 1
     m_active: 0
-    m_buttonType: 4
+    m_buttonType: 1
     m_viewObject: {fileID: 913010460664125742, guid: d21c7adebd57dda458acfa4b8c073f58, type: 3}
-    m_viewPosition: {x: 570, y: -290}
+    m_viewPosition: {x: 480, y: -210}
     m_modelData: {fileID: 0}
   - m_type: 21
     m_name: CountDown
     m_cost: 1
-    m_active: 0
+    m_active: 1
     m_buttonType: 0
     m_viewObject: {fileID: 7043025902953628427, guid: 68a722ba2e7dfe1418629904aa5c366b, type: 3}
-    m_viewPosition: {x: 0, y: 160}
+    m_viewPosition: {x: 0, y: 268}
     m_modelData: {fileID: 11400000, guid: e39fcf8bb2e440f4ebfa1cfc3774212e, type: 2}
   - m_type: 15
     m_name: HP
-    m_cost: 1
+    m_cost: 2
     m_active: 0
     m_buttonType: 0
     m_viewObject: {fileID: 8073715231574969673, guid: eb319f0d41efffb4093223980f2d6725, type: 3}
-    m_viewPosition: {x: -289.375, y: 192.125}
+    m_viewPosition: {x: -390, y: 276}
     m_modelData: {fileID: 0}
   - m_type: 4
     m_name: Attack
-    m_cost: 1
+    m_cost: 2
     m_active: 0
-    m_buttonType: 6
-    m_viewObject: {fileID: 4554221082216550463, guid: 7996bf484ff11f3409918cc437baf61b, type: 3}
-    m_viewPosition: {x: -300, y: -181.25}
+    m_buttonType: 7
+    m_viewObject: {fileID: 6897880589173264202, guid: 19403b4a457672140af00f0a42f1ec2b, type: 3}
+    m_viewPosition: {x: -390, y: -300}
     m_modelData: {fileID: 11400000, guid: cab71684f071f654db5eed20ded4c3ac, type: 2}
   - m_type: 17
     m_name: Stamina
@@ -71,17 +71,25 @@ MonoBehaviour:
     m_modelData: {fileID: 0}
   - m_type: 14
     m_name: Shield
-    m_cost: 1
-    m_active: 1
+    m_cost: 3
+    m_active: 0
     m_buttonType: 7
-    m_viewObject: {fileID: 4554221082216550463, guid: 7587abc6a332b5742bdee47d91a242c3, type: 3}
+    m_viewObject: {fileID: 6897880589173264202, guid: 4ef2fd13a01f892449e9e9394d176849, type: 3}
     m_viewPosition: {x: -390, y: -300}
     m_modelData: {fileID: 11400000, guid: bf32cfd0cdb44394ca01b453d3246de8, type: 2}
+  - m_type: 29
+    m_name: Bomb
+    m_cost: 1
+    m_active: 0
+    m_buttonType: 7
+    m_viewObject: {fileID: 6897880589173264202, guid: 4ef2fd13a01f892449e9e9394d176849, type: 3}
+    m_viewPosition: {x: -390, y: -300}
+    m_modelData: {fileID: 11400000, guid: a97a1a080c88c5042a134587bcf04748, type: 2}
   - m_type: 28
     m_name: HeartHP
-    m_cost: 1
-    m_active: 1
-    m_buttonType: 0
-    m_viewObject: {fileID: 8073715231574969673, guid: 310937e534c67164982bc43345a05cca, type: 3}
-    m_viewPosition: {x: -390, y: -300}
+    m_cost: 2
+    m_active: 0
+    m_buttonType: 5
+    m_viewObject: {fileID: 6124166500518809283, guid: c9c3d987abeb5e048858b8b4e0c0e45f, type: 3}
+    m_viewPosition: {x: -426, y: 276}
     m_modelData: {fileID: 0}

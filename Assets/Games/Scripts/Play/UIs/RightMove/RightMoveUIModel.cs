@@ -59,6 +59,7 @@ public class RightMoveUIModel : UIModel
             float instantBoost = m_data.m_speed * 0.3f;
             rigidbody.AddForce(new Vector2(instantBoost, 0), ForceMode2D.Impulse);
         }
+        player.m_direction = Vector2.right;
 
         AnimatorSet(player, true);
     }

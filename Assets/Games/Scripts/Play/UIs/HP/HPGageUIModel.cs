@@ -51,7 +51,7 @@ public class HPGageUIModel : UIModel,IHPgage
     /// <returns></returns>
     public bool IsDead()
     {
-        return m_currentHP < 0;
+        return m_currentHP <= 0;
     }
 
     /// <summary>

@@ -159,6 +159,9 @@ public class UICenter : MonoBehaviour
             case UIType.HeartHP:
                 newObj.AddComponent<HeartHPUI>();
                 break;
+            case UIType.Bomb:
+                newObj.AddComponent<BombUI>();
+                break;
             default:
                 break;
         }

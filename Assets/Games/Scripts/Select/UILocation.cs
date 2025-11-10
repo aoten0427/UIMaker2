@@ -20,12 +20,16 @@ public class UILocation : MonoBehaviour
     private UIType m_uiType;
     public UIType UIType { get { return m_uiType; } set { m_uiType = value; } }
 
+    SelectManager m_selectManager;
 
     private void Awake()
     {
         m_rectTransform = GetComponent<RectTransform>();
         if (m_rectTransform == null && LogConfig.UseLogLevel(LogLevel.Warn)) Debug.LogWarning("RectTransformがありません");
         m_position = m_rectTransform.anchoredPosition;
+
+        m_selectManager = FindFirstObjectByType<SelectManager>();
+        if (m_selectManager == null) Debug.LogWarning("セレクトマネージャーがありません");
 
         RegisterToMouseFollowers();
     }
@@ -48,7 +52,12 @@ public class UILocation : MonoBehaviour
     /// <summary>
     /// UIデータを消去
     /// </summary>
-    public void DeleteUIData() { m_moveSelectUI = null; m_uiType = UIType.None; }
+    public void DeleteUIData() 
+    { 
+        m_moveSelectUI = null;
+        m_uiType = UIType.None;
+        m_selectManager.CalculationCost();
+    }
 
     private void OnDragEndHandler(MoveSelectUIElement follower)
     {
@@ -60,6 +69,7 @@ public class UILocation : MonoBehaviour
             follower.m_location = this;
             m_uiType = follower.UIType;
             m_moveSelectUI = follower;
+            m_selectManager.CalculationCost();
         }
     }
 

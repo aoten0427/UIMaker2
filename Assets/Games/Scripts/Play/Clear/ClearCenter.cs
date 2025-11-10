@@ -16,6 +16,8 @@ public class ClearCenter:MonoBehaviour
     //クリアデータ
     ClearData m_clearData;
 
+    bool m_islock = false;
+
     /// <summary>
     /// 
     /// </summary>
@@ -27,6 +29,7 @@ public class ClearCenter:MonoBehaviour
     public void Initialize(ClearData cleardata = null)
     {
         m_clearData = cleardata;
+        CreateChecker<TargetChecker>(ClearChecker.ClearType.TargetCheck);
     }
 
     /// <summary>
@@ -48,6 +51,9 @@ public class ClearCenter:MonoBehaviour
                 break;
             case ClearChecker.ClearType.HPCheck:
                 checker = new PlayerHPChecker(this);
+                break;
+            case ClearChecker.ClearType.TargetCheck:
+                checker = new TargetChecker(this);
                 break;
             default:
                 return null;
@@ -84,6 +90,9 @@ public class ClearCenter:MonoBehaviour
     /// <param name="isclear"></param>
     public void SaveClearData(bool isclear)
     {
+        if(m_islock) return;
+
+        m_islock = true;
         m_clearData.IsClear = isclear;
 
         //todo終了処理

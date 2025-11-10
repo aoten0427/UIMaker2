@@ -1,12 +1,14 @@
+using NUnit.Framework;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class HeartHPUIView : UIView
 {
     
-    [SerializeField] private int m_maxNumber = 3;//最大個数
+    [SerializeField] private int m_maxNumber = 5;//最大個数
     private int m_currentNumber = 0;
-    [SerializeField] Image m_heartImg;
+    [SerializeField]List<Image> m_heartImages = new List<Image>();
     RectTransform m_rectTransform;
 
     /// <summary>
@@ -25,25 +27,22 @@ public class HeartHPUIView : UIView
     private void Update()
     {
         //テスト用
-        if(Input.GetKeyUp(KeyCode.Space))
+        if (Input.GetKeyUp(KeyCode.Space))
         {
-            Damage();
+            ChangeHP(3);
         }
     }
 
-    /// <summary>
-    /// ダメージ
-    /// </summary>
-    public void Damage()
+    public void ChangeHP(int hearttotal)
     {
-        if (m_currentNumber <= 0) return;
-    }
-
-    /// <summary>
-    /// 回復
-    /// </summary>
-    public void Recovery()
-    {
-        if (m_currentNumber >= m_maxNumber) return;
+        m_currentNumber = hearttotal;
+        for(int i = 0; i < m_heartImages.Count; i++)
+        {
+            m_heartImages[i].gameObject.SetActive(true);
+            if (i >= m_currentNumber)
+            {
+                m_heartImages[i].gameObject.SetActive(false);
+            }
+        }
     }
 }
